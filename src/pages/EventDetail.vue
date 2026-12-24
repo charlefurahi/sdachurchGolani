@@ -34,8 +34,8 @@
         <!-- Left: main content -->
         <div class="lg:col-span-2">
           <!-- Banner image (uploaded by admin) -->
-          <div class="h-64 bg-gradient-to-br from-primary-600 to-navy-900 rounded-2xl overflow-hidden flex items-center justify-center mb-6">
-            <img
+          <div class="poster-frame rounded-2xl overflow-hidden flex items-center justify-center mb-6">
+            <img loading="lazy" decoding="async"
               v-if="bannerUrl"
               :src="bannerUrl"
               :alt="event.title"

@@ -159,7 +159,7 @@
       <!-- Media -->
       <div class="featured-sermon-card__media">
 
-        <img
+        <img loading="lazy" decoding="async"
           v-if="getMediaUrl(featuredSermon.thumbnail_url || featuredSermon.thumbnail)"
           :src="getMediaUrl(featuredSermon.thumbnail_url || featuredSermon.thumbnail)"
           :alt="featuredSermon.title"
@@ -169,7 +169,7 @@
           v-else-if="featuredSermon.speaker_photo"
           class="featured-sermon-card__speaker"
         >
-          <img
+          <img loading="lazy" decoding="async"
             :src="getMediaUrl(featuredSermon.speaker_photo)"
             :alt="speakerName(featuredSermon.speaker)"
           />
@@ -391,7 +391,7 @@
               @click="openPlayer(sermon)"
             >
 
-              <img
+              <img loading="lazy" decoding="async"
                 v-if="
                   getMediaUrl(
                     sermon.thumbnail_url ||
@@ -407,7 +407,7 @@
                 :alt="sermon.title"
               />
 
-              <img
+              <img loading="lazy" decoding="async"
                 v-else-if="sermon.speaker_photo"
                 :src="getMediaUrl(sermon.speaker_photo)"
                 :alt="speakerName(sermon.speaker)"
@@ -657,7 +657,7 @@
 
             <div class="sermon-player__image">
 
-              <img
+              <img loading="lazy" decoding="async"
                 v-if="
                   getMediaUrl(
                     current.thumbnail_url ||

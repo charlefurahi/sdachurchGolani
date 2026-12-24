@@ -77,7 +77,7 @@
         </div>
 
         <div v-else class="text-center py-16">
-          <p class="text-5xl mb-4">📅</p>
+          <svg class="mx-auto mb-4 h-10 w-10 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
           <h3 class="text-lg font-semibold text-gray-600 mb-2">No upcoming events</h3>
           <p class="text-gray-400 text-sm mb-6">Check back soon for new events.</p>
         </div>
@@ -109,7 +109,7 @@
         </div>
 
         <div v-else class="text-center py-16">
-          <p class="text-5xl mb-4">🎙️</p>
+          <svg class="mx-auto mb-4 h-10 w-10 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
           <h3 class="text-lg font-semibold text-gray-600 mb-2">No sermons yet</h3>
           <p class="text-gray-400 text-sm mb-6">Sermons will appear here once added by the admin.</p>
         </div>
@@ -139,7 +139,7 @@
 
         <template v-else-if="recentAnnouncements.length">
           <div v-if="pinnedAnnouncements.length" class="flex items-center gap-3 mb-3">
-            <span class="text-xs font-bold tracking-widest uppercase text-blue-600">📌 Pinned</span>
+            <span class="text-xs font-bold tracking-widest uppercase text-blue-600">Pinned</span>
             <div class="flex-1 h-px bg-blue-100"></div>
           </div>
           <div v-if="pinnedAnnouncements.length" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -166,7 +166,7 @@
         </template>
 
         <div v-else class="text-center py-12 mb-8">
-          <p class="text-5xl mb-4">📢</p>
+          <svg class="mx-auto mb-4 h-10 w-10 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
           <h3 class="text-lg font-semibold text-gray-600 mb-2">No announcements yet</h3>
           <p class="text-gray-400 text-sm">Announcements added in the admin will appear here.</p>
         </div>
@@ -194,7 +194,7 @@
         <div v-else class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <div v-for="def in defaultGiving" :key="def.title"
             class="card-light p-6 text-center">
-            <div class="text-4xl mb-3">{{ def.icon }}</div>
+            <svg class="mx-auto mb-3 h-9 w-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
             <h3 class="font-bold text-navy-800 text-base mb-2">{{ def.title }}</h3>
             <p class="text-gray-500 text-sm leading-relaxed">{{ def.desc }}</p>
           </div>
@@ -256,7 +256,7 @@
         </div>
 
         <div v-else class="text-center py-12">
-          <p class="text-5xl mb-4">✝️</p>
+          <svg class="mx-auto mb-4 h-10 w-10 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
           <h3 class="text-lg font-semibold text-gray-600 mb-2">Leadership coming soon</h3>
           <p class="text-gray-400 text-sm mb-6">Our leadership team will be listed here.</p>
         </div>
@@ -276,15 +276,15 @@
         <div class="flex items-center gap-2 mb-4 flex-wrap">
           <span v-if="selectedAnn.is_pinned"
             class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-800">
-            📌 Pinned
+            Pinned
           </span>
           <span v-if="selectedAnn.priority === 'urgent'"
             class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100 text-red-700">
-            🚨 Urgent
+            Urgent
           </span>
           <span v-if="selectedAnn.priority === 'high'"
             class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-orange-100 text-orange-700">
-            ⚡ High Priority
+            High Priority
           </span>
           <span class="text-xs text-gray-400 ml-auto">{{ modalDate }}</span>
         </div>
@@ -354,9 +354,9 @@ const showModal   = ref(false)
 const selectedAnn = ref(null)
 
 const defaultGiving = [
-  { icon: '🏛️', title: 'Tithe', desc: 'Support the global mission of the Seventh-day Adventist Church through your faithful tithe.' },
-  { icon: '❤️', title: 'Local Church Budget', desc: 'Help cover church operational needs and local ministry programs.' },
-  { icon: '🌍', title: 'Community Outreach', desc: 'Fund community service, health programs, and evangelism initiatives.' },
+  { icon: '', title: 'Tithe', desc: 'Support the global mission of the Seventh-day Adventist Church through your faithful tithe.' },
+  { icon: '', title: 'Local Church Budget', desc: 'Help cover church operational needs and local ministry programs.' },
+  { icon: '', title: 'Community Outreach', desc: 'Fund community service, health programs, and evangelism initiatives.' },
 ]
 
 async function loadEvents() {

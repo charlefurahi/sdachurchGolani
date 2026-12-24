@@ -2,7 +2,7 @@
   <main class="auth-shell">
     <section class="auth-card" aria-label="Golani SDA account access">
       <RouterLink to="/" class="auth-brand" aria-label="Golani SDA Church home">
-        <img :src="logo" alt="" />
+        <img class="brand-on-navy" :src="logo" alt="" />
         <span>Golani SDA Church</span>
       </RouterLink>
       <div class="auth-content"><RouterView /></div>

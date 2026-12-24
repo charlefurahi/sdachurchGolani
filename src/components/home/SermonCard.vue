@@ -5,7 +5,7 @@
   >
     <!-- Media -->
     <div class="sermon-card__media">
-      <img
+      <img loading="lazy" decoding="async"
         v-if="sermon.thumbnail_url || sermon.thumbnail"
         :src="sermon.thumbnail_url || sermon.thumbnail"
         :alt="sermon.title"

@@ -15,7 +15,7 @@ export const useAppStore = defineStore('app', () => {
     if (saved) {
       isDark.value = saved === 'dark'
     } else {
-      isDark.value = window.matchMedia('(prefers-color-scheme: dark)').matches
+      isDark.value = false
     }
     applyTheme()
 

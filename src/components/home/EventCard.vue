@@ -9,7 +9,7 @@
     <div class="ec__poster">
 
       <!-- Admin-uploaded banner / thumbnail -->
-      <img
+      <img loading="lazy" decoding="async"
         v-if="bannerUrl && !bannerFailed"
         :src="bannerUrl"
         :alt="event.title"
@@ -37,7 +37,7 @@
 
       <!-- Speaker photo bubble: bottom-left (matches poster speaker image) -->
       <div v-if="speakerUrl && !speakerFailed" class="ec__speaker-bubble">
-        <img
+        <img loading="lazy" decoding="async"
           :src="speakerUrl"
           :alt="event.speaker_name"
           class="ec__speaker-img"

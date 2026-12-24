@@ -13,7 +13,7 @@
       class="event-card__media"
       @click.stop
     >
-      <img
+      <img loading="lazy" decoding="async"
         v-if="bannerUrl && !bannerFailed"
         :src="bannerUrl"
         :alt="event.title"

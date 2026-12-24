@@ -1,5 +1,5 @@
 <template>
-  <div class="flex h-screen bg-gray-50 dark:bg-navy-950 overflow-hidden">
+  <div class="admin-root flex h-[100dvh] bg-gray-50 dark:bg-navy-950 overflow-hidden">
     <!-- Sidebar -->
     <aside :class="['admin-sidebar fixed inset-y-0 left-0 z-50 w-64 transform transition-transform duration-300 flex flex-col', sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0']">
       <!-- Logo -->
@@ -43,9 +43,6 @@
             <p class="text-gray-400 text-xs truncate">{{ authStore.user?.email }}</p>
           </div>
         </div>
-        <RouterLink to="/dashboard" class="admin-sidebar__utility flex items-center gap-2 px-3 py-2 rounded-lg text-xs transition-colors">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z"/></svg> My Dashboard
-        </RouterLink>
         <RouterLink to="/" class="admin-sidebar__utility flex items-center gap-2 px-3 py-2 rounded-lg text-xs transition-colors">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg> Back to Website
         </RouterLink>
@@ -67,7 +64,6 @@
         </button>
         <div class="flex-1">
           <h1 class="font-semibold text-gray-900 dark:text-white text-lg">{{ currentTitle }}</h1>
-          <p class="text-xs text-gray-400 dark:text-gray-500">Admin · GolaniSDA Church</p>
         </div>
         <ThemeToggle />
       </header>
@@ -81,7 +77,7 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import ThemeToggle from '@/components/common/ThemeToggle.vue'
 import { useAuthStore } from '@/stores/auth'
@@ -90,6 +86,7 @@ const sidebarOpen = ref(false)
 const route = useRoute()
 const router = useRouter()
 const authStore = useAuthStore()
+watch(() => route.path, () => { sidebarOpen.value = false })
 
 const initials = computed(() => {
   const u = authStore.user
@@ -104,6 +101,7 @@ const navItems = [
   { to: '/admin/gallery', icon: 'gallery', label: 'Gallery' },
   { to: '/admin/announcements', icon: 'announcements', label: 'Announcements' },
   { to: '/admin/leadership', icon: 'leadership', label: 'Leadership' },
+  { to: '/admin/ministries', icon: 'leadership', label: 'Ministries' },
   { to: '/admin/users', icon: 'users', label: 'Users' },
   { to: '/admin/settings', icon: 'settings', label: 'Settings' }
 ]

@@ -1,0 +1,29 @@
+/* 4:5 posters (1080x1350): shown whole, never cropped */
+.featured-event__media,.event-modal-card__header,.poster-frame,.featured-sermon-card__media,
+.event-card__media,.ec__poster,.sermon-card__media{
+  aspect-ratio:4/5!important;height:auto!important;min-height:0!important;max-height:none!important;
+  width:100%;flex:none!important;overflow:hidden;background:#eef2f5!important}
+.featured-event__media,.event-modal-card__header,.poster-frame,.featured-sermon-card__media{max-width:27rem;margin-inline:auto;align-self:start}
+.featured-event__media>img,.event-modal-card__header>img,.poster-frame>img,.featured-sermon-card__media>img,
+.event-card__media>img,.ec__poster-img,.sermon-card__media>img:not(.sermon-card__placeholder){
+  width:100%!important;height:100%!important;object-fit:contain!important;filter:none!important}
+.dark .featured-event__media,.dark .poster-frame,.dark .event-card__media,.dark .ec__poster,.dark .sermon-card__media{background:#1b344a!important}
+/* no visible skeleton blocks; space is still reserved */
+[class*="skeleton"],[class*="skeleton"] *,.animate-pulse,.animate-pulse *{animation:none!important;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+[class*="skeleton"]::before,[class*="skeleton"]::after{display:none!important}
+/* readable text and safe wrapping */
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}h1,h2,h3,p,a,td{overflow-wrap:anywhere}
+img,video,iframe{max-width:100%}
+.brand-on-navy{background:#16324a!important;filter:none!important;border-radius:50%;object-fit:contain;padding:4px}
+.auth-brand img{width:3.5rem!important;height:3.5rem!important}
+@media(max-width:640px){
+  input,select,textarea{font-size:16px!important}
+  .admin-root main{padding:.75rem!important;font-size:.875rem}
+  .admin-root h1{font-size:1.05rem!important}.admin-root h2{font-size:1rem!important}
+  .admin-root main .text-3xl,.admin-root main .text-4xl,.admin-root main .text-5xl{font-size:1.5rem!important;line-height:2rem!important}
+  .admin-root table{display:block;overflow-x:auto;white-space:nowrap}
+  .admin-root button{min-height:2.25rem}
+}
+/* previews: top half of the poster, leaving room for text; opened views stay full */
+.featured-event__media,.event-card__media,.ec__poster,.sermon-card__media{aspect-ratio:8/5!important;max-width:none}
+.featured-event__media>img,.event-card__media>img,.ec__poster-img,.sermon-card__media>img:not(.sermon-card__placeholder){object-fit:cover!important;object-position:top center!important}

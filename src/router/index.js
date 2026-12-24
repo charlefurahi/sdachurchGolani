@@ -482,6 +482,7 @@ const routes = [
         }
       },
 
+      { path: 'ministries', name: 'AdminMinistries', component: () => import('@/pages/admin/Ministries.vue') },
       {
         path: 'sermons',
         name: 'AdminSermons',

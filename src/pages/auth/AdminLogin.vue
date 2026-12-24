@@ -2,7 +2,7 @@
   <main class="admin-auth-page">
     <section class="admin-auth-card">
       <RouterLink to="/" class="admin-auth-brand" aria-label="Golani SDA Church home">
-        <img src="@/assets/logos/logo.png" alt="" />
+        <img class="brand-on-navy" src="@/assets/logos/logo.png" alt="" />
         <span>Golani SDA Church</span>
       </RouterLink>
 

@@ -122,7 +122,7 @@
           <!-- Media -->
           <div class="featured-event__media">
 
-            <img
+            <img loading="lazy" decoding="async"
               v-if="getBannerUrl(featuredEvent)"
               :src="getBannerUrl(featuredEvent)"
               :alt="featuredEvent.title"
@@ -632,7 +632,7 @@
             <!-- Header -->
             <div class="event-modal-card__header">
 
-              <img
+              <img loading="lazy" decoding="async"
                 v-if="getBannerUrl(selectedEvent)"
                 :src="getBannerUrl(selectedEvent)"
                 :alt="selectedEvent.title"

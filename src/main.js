@@ -6,6 +6,7 @@ import router from './router'
 import { installOfflineFetchGuard } from './services/offline'
 
 import './styles/main.css'
+import './styles/media.css'
 
 installOfflineFetchGuard()
 
