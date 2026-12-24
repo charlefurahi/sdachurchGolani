@@ -1113,8 +1113,8 @@ onMounted(() => {
   background:
     linear-gradient(
       135deg,
-      var(--color-navy, #15324e),
-      var(--color-navy-deep, #0d2137)
+      var(--color-navy, #16324a),
+      var(--color-navy-deep, #16324a)
     );
 }
 
@@ -1242,8 +1242,8 @@ onMounted(() => {
   background:
     linear-gradient(
       135deg,
-      var(--color-navy, #15324e),
-      var(--color-navy-deep, #0d2137)
+      var(--color-navy, #16324a),
+      var(--color-navy-deep, #16324a)
     );
 
   color:
@@ -1286,7 +1286,7 @@ onMounted(() => {
     var(--color-gold, #c9a227);
 
   color:
-    var(--color-navy-deep, #0d2137);
+    var(--color-navy-deep, #16324a);
 
   font-size: 0.63rem;
   font-weight: 700;
@@ -1454,11 +1454,7 @@ onMounted(() => {
 .ministry-card h2 {
   margin: 0;
 
-  color:
-    var(
-      --color-navy-deep,
-      #0d2137
-    );
+  color: var(--color-heading);
 
   font-size: 1rem;
 
@@ -1533,8 +1529,7 @@ onMounted(() => {
 
   margin-bottom: 0.45rem;
 
-  color:
-    rgba(13, 33, 55, 0.45);
+  color: var(--color-text-faint);
 
   font-size: 0.62rem;
 
@@ -1577,11 +1572,7 @@ onMounted(() => {
     1px solid
     rgba(13, 33, 55, 0.08);
 
-  color:
-    var(
-      --color-navy-deep,
-      #0d2137
-    );
+  color: var(--color-heading);
 
   font-size: 0.62rem;
 
@@ -1601,7 +1592,7 @@ onMounted(() => {
   background:
     var(
       --color-navy-deep,
-      #0d2137
+      #16324a
     );
 
   color: white;
@@ -1609,7 +1600,7 @@ onMounted(() => {
   border-color:
     var(
       --color-navy-deep,
-      #0d2137
+      #16324a
     );
 
   transform:
@@ -1708,8 +1699,7 @@ onMounted(() => {
 
 
 .ministry-card__leader-label {
-  color:
-    rgba(13, 33, 55, 0.4);
+  color: var(--color-text-faint);
 
   font-size: 0.58rem;
 
@@ -1722,8 +1712,7 @@ onMounted(() => {
 
 
 .ministry-card__leader {
-  color:
-    rgba(13, 33, 55, 0.68);
+  color: var(--color-text-muted);
 
   font-size: 0.7rem;
 
@@ -1759,7 +1748,7 @@ onMounted(() => {
   background:
     var(
       --color-navy-deep,
-      #0d2137
+      #16324a
     );
 
   color: #ffffff;
@@ -1794,7 +1783,7 @@ onMounted(() => {
   color:
     var(
       --color-navy-deep,
-      #0d2137
+      #16324a
     );
 
   transform:
@@ -1851,11 +1840,7 @@ onMounted(() => {
   background:
     #f1f5f5;
 
-  color:
-    var(
-      --color-navy-deep,
-      #0d2137
-    );
+  color: var(--color-heading);
 
   font-size: 1rem;
 
@@ -1881,7 +1866,7 @@ onMounted(() => {
   color:
     var(
       --color-navy-deep,
-      #0d2137
+      #16324a
     );
 
   transform:

@@ -79,7 +79,7 @@
 
 .button--light {
   background: var(--color-white);
-  color: var(--color-navy-deep);
+  color: var(--color-heading);
 }
 
 .button--outline-light {
@@ -96,7 +96,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--color-navy-deep);
+  background: var(--color-footer);
   color: var(--color-white);
   transition:
     background-color var(--duration-standard) var(--ease-standard),
@@ -233,6 +233,12 @@
 
 .page-shell {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-shell > main {
+  flex: 1 0 auto;
 }
 
 .page-header {

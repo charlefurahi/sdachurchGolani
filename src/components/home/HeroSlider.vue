@@ -115,7 +115,7 @@ const CONTENT = [
     tag:      'Golani Seventh-day Adventist Church',
     title:    'Faith Hope Love',
     subtitle: 'Rooted in the Word of God, driven by purpose, united in Christ. Join us every Sabbath as we sing, grow, and serve together.',
-    gradient: 'linear-gradient(160deg,#0d2137 0%,#163f5e 60%,#0d2137 100%)',
+    gradient: 'linear-gradient(160deg,#16324a 0%,#163f5e 60%,#16324a 100%)',
   },
   {
     tag:      'Sabbath Worship Service',
@@ -127,7 +127,7 @@ const CONTENT = [
     tag:      'Serving Our Community',
     title:    'Faith in Action',
     subtitle: 'True Christianity extends beyond these walls. Join us as we serve our neighbours and share the Good News of Christ.',
-    gradient: 'linear-gradient(160deg,#08182a 0%,#163f5e 55%,#0d2137 100%)',
+    gradient: 'linear-gradient(160deg,#08182a 0%,#163f5e 55%,#16324a 100%)',
   },
 ]
 
@@ -359,7 +359,7 @@ onUnmounted(() => clearInterval(timer))
 }
 .hero__cta--fill {
   background: rgba(255,255,255,0.92);
-  color: #0d2137;
+  color: #16324a;
   border-color: transparent;
 }
 .hero__cta--fill:hover {

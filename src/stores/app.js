@@ -36,6 +36,14 @@ export const useAppStore = defineStore('app', () => {
     } else {
       document.documentElement.classList.remove('dark')
     }
+
+    const favicon = document.getElementById('site-favicon')
+    if (favicon) {
+      favicon.href = `${import.meta.env.BASE_URL}favicon${isDark.value ? '-dark' : ''}.svg?v=2`
+    }
+
+    const themeColor = document.getElementById('site-theme-color')
+    if (themeColor) themeColor.content = isDark.value ? '#102638' : '#fafbfc'
   }
 
   function toggleMenu() { isMenuOpen.value = !isMenuOpen.value }

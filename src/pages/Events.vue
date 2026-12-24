@@ -63,10 +63,10 @@
 
 
     <!-- =========================================================
-         ADMIN FALLBACK NOTICE
+         PREVIEW SCHEDULE NOTICE
     ========================================================== -->
     <section
-      v-if="usingFallbackData && isAdmin"
+      v-if="usingFallbackData"
       class="events-notice-section"
     >
       <div class="site-container">
@@ -94,9 +94,8 @@
           </svg>
 
           <p>
-            Showing demonstration events because the events API returned
-            no events or could not be reached. Real events from the
-            backend are automatically displayed whenever they are available.
+            Sample events are shown for preview. The church calendar will display
+            live dates and details when the backend is connected.
           </p>
 
         </div>
@@ -994,8 +993,8 @@ import {
 
 import { formatDate } from '@/utils/index.js'
 import eventService from '@/services/eventService'
+import { OFFLINE_DEMO } from '@/services/offline'
 import EventCard from '@/components/events/EventCard.vue'
-import { useAuthStore } from '@/stores/auth'
 
 /*
 |--------------------------------------------------------------------------
@@ -1003,13 +1002,8 @@ import { useAuthStore } from '@/stores/auth'
 |--------------------------------------------------------------------------
 |
 | IMPORTANT:
-| Demo data is NOT the primary source.
-|
-| The backend is always requested first.
-|
-| Demo data is only used when:
-|   1. backend returns zero events, OR
-|   2. backend cannot be reached.
+| Demo data is used in local preview mode or if the backend is unavailable.
+| A live response, including an empty list, is the source of truth.
 |
 | If demoEvents is empty, the page simply shows the empty state.
 |--------------------------------------------------------------------------
@@ -1024,23 +1018,11 @@ const safeDemoCategories = Array.isArray(demoCategories)
   ? demoCategories
   : []
 /* =========================================================
-   AUTH
-========================================================= */
-
-const authStore = useAuthStore()
-
-const isAdmin = computed(() => {
-  return authStore.isAdmin
-})
-
-
-/* =========================================================
    API
 ========================================================= */
 
-const BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace('/api/v1', '') ||
-  'http://127.0.0.1:8000'
+import { API_ORIGIN } from '@/services/api'
+const BASE_URL = API_ORIGIN
 
 
 /* =========================================================
@@ -1311,16 +1293,10 @@ async function fetchEvents() {
     }
 
 
-    /*
-    |--------------------------------------------------------------------------
-    | BACKEND RESPONDED BUT HAS NO EVENTS
-    |--------------------------------------------------------------------------
-    |
-    | Only now do we consider demo data.
-    |
-    */
-
+    /* Demo content belongs to local preview mode. A live backend's empty
+       response is authoritative and should stay empty. */
     if (
+      OFFLINE_DEMO &&
       Array.isArray(demoEvents) &&
       demoEvents.length > 0
     ) {
@@ -1830,8 +1806,8 @@ onMounted(() => {
 ========================================================= */
 
 .events-page {
-  --navy: #0d2137;
-  --navy-light: #163f5e;
+  --navy: #102638;
+  --navy-light: #315d78;
 
   --gold: #c9a227;
   --gold-dark: #a67c00;
@@ -1850,12 +1826,7 @@ onMounted(() => {
 ========================================================= */
 
 .events-page__hero {
-  background:
-    linear-gradient(
-      135deg,
-      #0d2137 0%,
-      #163f5e 100%
-    );
+  background: linear-gradient(135deg, #fffdf7, #edf3f3);
 }
 
 
@@ -1902,8 +1873,7 @@ onMounted(() => {
 
   margin-top: 1.2rem;
 
-  color:
-    rgba(13, 33, 55, 0.62);
+  color: var(--color-text-muted);
 
   font-size: 0.95rem;
 
@@ -1934,7 +1904,7 @@ onMounted(() => {
 
   background: #f5f3ed;
 
-  color: rgba(13, 33, 55, 0.68);
+  color: var(--color-text-muted);
 
   font-size: 0.8rem;
 
@@ -1974,7 +1944,9 @@ onMounted(() => {
     minmax(300px, 0.9fr)
     minmax(0, 1.1fr);
 
-  background: var(--navy);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 1.25rem;
 
   overflow: hidden;
 
@@ -1987,7 +1959,7 @@ onMounted(() => {
 
   min-height: 390px;
 
-  background: #132f4c;
+  background: #16324a;
 }
 
 .featured-event__media img {
@@ -2043,7 +2015,7 @@ onMounted(() => {
 
   margin-bottom: 0.8rem;
 
-  color: var(--gold);
+  color: var(--gold-dark);
 
   font-size: 0.68rem;
   font-weight: 700;
@@ -2056,7 +2028,7 @@ onMounted(() => {
 .featured-event h2 {
   margin: 0;
 
-  color: #ffffff;
+  color: var(--color-footer);
 
   font-family:
     'Cormorant Garamond',
@@ -2072,7 +2044,7 @@ onMounted(() => {
 .featured-event__subtitle {
   margin: 0.7rem 0 0;
 
-  color: rgba(255, 255, 255, 0.65);
+  color: var(--color-text-muted);
 
   font-size: 0.85rem;
 }
@@ -2080,7 +2052,7 @@ onMounted(() => {
 .featured-event__verse {
   margin: 1rem 0 0;
 
-  color: var(--gold);
+  color: var(--gold-dark);
 
   font-size: 0.85rem;
 
@@ -2102,7 +2074,7 @@ onMounted(() => {
 
   gap: 0.4rem;
 
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--color-text-muted);
 
   font-size: 0.73rem;
 }
@@ -2115,7 +2087,7 @@ onMounted(() => {
 .featured-event__description {
   margin-top: 1.3rem;
 
-  color: rgba(255, 255, 255, 0.62);
+  color: var(--color-text-muted);
 
   font-size: 0.84rem;
 
@@ -2172,7 +2144,7 @@ onMounted(() => {
 
   margin: 0;
 
-  color: rgba(13, 33, 55, 0.52);
+  color: var(--color-text-muted);
 
   font-size: 0.82rem;
 
@@ -2214,7 +2186,7 @@ onMounted(() => {
 
   transform: translateY(-50%);
 
-  color: rgba(13, 33, 55, 0.4);
+  color: var(--color-text-faint);
 
   pointer-events: none;
 }
@@ -2255,7 +2227,7 @@ onMounted(() => {
 }
 
 .event-search input::placeholder {
-  color: rgba(13, 33, 55, 0.4);
+  color: var(--color-text-faint);
 }
 
 .event-search button {
@@ -2270,7 +2242,7 @@ onMounted(() => {
 
   background: none;
 
-  color: rgba(13, 33, 55, 0.45);
+  color: var(--color-text-faint);
 
   font-size: 1rem;
 
@@ -2296,7 +2268,7 @@ onMounted(() => {
 
   background: #ffffff;
 
-  color: rgba(13, 33, 55, 0.58);
+  color: var(--color-text-muted);
 
   font-family: inherit;
 
@@ -2336,7 +2308,7 @@ onMounted(() => {
 
   background: #ffffff;
 
-  color: rgba(13, 33, 55, 0.4);
+  color: var(--color-text-faint);
 
   cursor: pointer;
 }
@@ -2375,7 +2347,7 @@ onMounted(() => {
 }
 
 .active-filters > span {
-  color: rgba(13, 33, 55, 0.45);
+  color: var(--color-text-faint);
 
   font-weight: 600;
 }
@@ -2600,7 +2572,7 @@ onMounted(() => {
   margin:
     0.7rem auto 1.5rem;
 
-  color: rgba(13, 33, 55, 0.55);
+  color: var(--color-text-muted);
 
   font-size: 0.85rem;
 
@@ -2726,7 +2698,7 @@ onMounted(() => {
 
   background: #ffffff;
 
-  color: rgba(13, 33, 55, 0.6);
+  color: var(--color-text-muted);
 
   cursor: pointer;
 }
@@ -2874,7 +2846,7 @@ onMounted(() => {
 .modal-subtitle {
   margin: 0.6rem 0 0;
 
-  color: rgba(13, 33, 55, 0.55);
+  color: var(--color-text-muted);
 
   font-size: 0.82rem;
 }
@@ -2882,7 +2854,7 @@ onMounted(() => {
 .modal-description {
   margin: 1.2rem 0 0;
 
-  color: rgba(13, 33, 55, 0.68);
+  color: var(--color-text-muted);
 
   font-size: 0.88rem;
 
@@ -2911,7 +2883,7 @@ onMounted(() => {
 
   margin-bottom: 0.25rem;
 
-  color: rgba(13, 33, 55, 0.4);
+  color: var(--color-text-faint);
 
   font-size: 0.62rem;
   font-weight: 700;
@@ -2940,7 +2912,7 @@ onMounted(() => {
 
   margin-bottom: 0.4rem;
 
-  color: rgba(13, 33, 55, 0.55);
+  color: var(--color-text-muted);
 
   font-size: 0.7rem;
 }
@@ -3046,7 +3018,7 @@ onMounted(() => {
 }
 
 .rsvp-form label small {
-  color: rgba(13, 33, 55, 0.4);
+  color: var(--color-text-faint);
 
   font-weight: 400;
 }
@@ -3142,10 +3114,59 @@ onMounted(() => {
 .rsvp-success p {
   margin-top: 0.5rem;
 
-  color: rgba(13, 33, 55, 0.55);
+  color: var(--color-text-muted);
 
   font-size: 0.8rem;
 }
+
+/* Warm, open calendar surfaces that match the rest of the church site. */
+.events-introduction, .events-notice-section, .featured-event-section { background: var(--color-bg); }
+.events-introduction__grid h2, .event-library-heading h2, .event-empty h3 { font-family: var(--font-display); }
+.event-library-section { background: var(--color-bg-alt); }
+.event-filters { padding: 1rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); box-shadow: var(--shadow-soft); }
+.event-search input { min-height: 48px; border-color: var(--color-border-strong); border-radius: .7rem; background: var(--color-surface); color: var(--color-text-main); }
+.featured-event { overflow: hidden; border: 1px solid var(--color-border); border-radius: 1.25rem; background: var(--color-surface); box-shadow: var(--shadow-lift); }
+.featured-event__media { background: #e8efeb; }
+.featured-event__media img { opacity: 1; }
+.featured-event__placeholder { color: #6b8790; }
+.featured-event__content { color: var(--color-text-main); }
+.featured-event h2 { color: var(--color-footer); font-family: var(--font-display); font-weight: 700; }
+.featured-event__category { color: var(--color-gold-dark); }
+.featured-event__subtitle, .featured-event__description { color: var(--color-text-muted); }
+.featured-event__verse { color: #98700f; }
+.featured-event__meta span { color: var(--color-text-muted); }
+.featured-event__meta svg { color: #98700f; }
+.events-notice { border-radius: .75rem; }
+.event-empty { border: 1px dashed var(--color-border-strong); border-radius: 1rem; background: var(--color-surface); }
+
+:global(.dark) .events-introduction,
+:global(.dark) .events-notice-section,
+:global(.dark) .featured-event-section { background: var(--color-bg); }
+:global(.dark) .events-page__hero { background: linear-gradient(135deg, #172f45, #203d51); }
+:global(.dark) .events-page { color: var(--color-text-main); }
+:global(.dark) .featured-event { border-color: var(--color-border); background: var(--color-surface); }
+:global(.dark) .featured-event h2 { color: var(--color-heading); }
+:global(.dark) .featured-event__subtitle,
+:global(.dark) .featured-event__description,
+:global(.dark) .featured-event__meta span { color: var(--color-text-muted); }
+:global(.dark) .event-filters,
+:global(.dark) .event-empty { border-color: var(--color-border); background: var(--color-surface); }
+:global(.dark) .event-search input { border-color: var(--color-border-strong); background: var(--color-surface-alt); color: var(--color-text-main); }
+:global(.dark) .events-introduction__grid h2,
+:global(.dark) .event-library-heading h2,
+:global(.dark) .event-empty h3 { color: #f2f6f8; }
+:global(.dark) .events-introduction__grid p:not(.text-kicker),
+:global(.dark) .event-library-heading > p { color: var(--color-text-muted); }
+:global(.dark) .event-library-section { background: var(--color-bg-alt); }
+:global(.dark) .events-notice { border-color: #c6a84e; background: var(--color-surface); color: var(--color-text-muted); }
+:global(.dark) .event-category-filter button:not(.active),
+:global(.dark) .event-view-toggle button:not(.active) { border-color: var(--color-border-strong); background: var(--color-surface); color: var(--color-text-main); }
+:global(.dark) .event-modal-card, :global(.dark) .rsvp-modal { border-color: var(--color-border); background: var(--color-surface); color: var(--color-text-main); }
+:global(.dark) .event-modal-card__content, :global(.dark) .rsvp-modal__header { color: var(--color-text-main); }
+:global(.dark) .rsvp-modal__header h3, :global(.dark) .rsvp-success h4 { color: #f2f6f8; }
+:global(.dark) .rsvp-form label { color: #eef3f7; }
+:global(.dark) .rsvp-form input, :global(.dark) .rsvp-form select, :global(.dark) .rsvp-form textarea { border-color: var(--color-border-strong); background: var(--color-surface-alt); color: #f2f6f8; }
+:global(.dark) .event-error { border-color: #8d3c45; background: #3a2027; color: #fecdd3; }
 
 
 /* =========================================================
@@ -3253,4 +3274,16 @@ onMounted(() => {
   }
 
 }
+
+:global(.dark) .events-page { --navy:#eef3f7; --navy-light:#b8c8d5; --gold:#f4d03f; --gold-dark:#f4d03f; --cream:#172f45; --off-white:#12263a; --border:rgba(255,255,255,.13); color:#eef3f7; }
+:global(.dark) .events-introduction,:global(.dark) .events-notice-section,:global(.dark) .featured-event-section { background:#0e1b27; }
+:global(.dark) .events-introduction__grid h2,:global(.dark) .event-library-heading h2 { color:#fff; }
+:global(.dark) .events-notice { background:#172f45; color:#d5e0e8; }
+:global(.dark) .featured-event { background:#172f45; }
+:global(.dark) .featured-event h2 { color:#fff; }
+:global(.dark) .featured-event__category,:global(.dark) .featured-event__verse { color:#f4d03f; }
+:global(.dark) .event-library-section { background:#12263a; }
+:global(.dark) .event-search input,:global(.dark) .event-category-filter button,:global(.dark) .event-view-toggle button,:global(.dark) .event-card,:global(.dark) .event-modal-card { background:#172f45; color:#eef3f7; border-color:rgba(255,255,255,.14); }
+:global(.dark) .event-card h3,:global(.dark) .event-card h4,:global(.dark) .event-library-heading p { color:#eef3f7; }
+:global(.dark) .event-search input:focus { border-color:#f4d03f; box-shadow:0 0 0 3px rgba(244,208,63,.12); }
 </style>

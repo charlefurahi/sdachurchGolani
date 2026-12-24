@@ -218,7 +218,7 @@ function formatDate(date) {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: var(--color-white, #ffffff);
+  background: var(--color-surface, #ffffff);
   border: 1px solid var(
     --color-border,
     rgba(13, 33, 55, 0.1)
@@ -242,11 +242,7 @@ function formatDate(date) {
   height: 220px;
   overflow: hidden;
   background:
-    linear-gradient(
-      135deg,
-      var(--color-navy, #15324e),
-      var(--color-navy-deep, #0d2137)
-    );
+    linear-gradient(135deg, #f4f8fb, #dde8ef);
 }
 
 .sermon-card__media > img {
@@ -277,8 +273,8 @@ function formatDate(date) {
   background:
     linear-gradient(
       160deg,
-      rgba(21, 50, 78, 0.85),
-      rgba(13, 33, 55, 0.92)
+      rgba(244, 208, 63, 0.88),
+      rgba(247, 221, 109, 0.92)
     );
   transform: translateY(100%);
   transition:
@@ -308,7 +304,7 @@ function formatDate(date) {
   height: 100%;
   display: grid;
   place-items: center;
-  color: rgba(255, 255, 255, 0.17);
+  color: var(--color-text-faint);
 }
 
 .sermon-card__placeholder svg {
@@ -323,7 +319,7 @@ function formatDate(date) {
   z-index: 2;
   padding: 0.38rem 0.62rem;
   background: var(--color-gold, #c9a227);
-  color: var(--color-navy-deep, #0d2137);
+  color: var(--color-navy-deep, #16324a);
   font-size: 0.63rem;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -336,8 +332,8 @@ function formatDate(date) {
   bottom: 0.9rem;
   z-index: 2;
   padding: 0.34rem 0.58rem;
-  background: rgba(13, 33, 55, 0.88);
-  color: #ffffff;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-heading);
   font-size: 0.67rem;
   font-weight: 600;
 }
@@ -357,7 +353,7 @@ function formatDate(date) {
   opacity: 0;
   border-radius: 50%;
   background: var(--color-gold, #c9a227);
-  color: var(--color-navy-deep, #0d2137);
+  color: var(--color-navy-deep, #16324a);
   transition:
     opacity 0.25s ease,
     transform 0.25s ease;
@@ -399,10 +395,7 @@ function formatDate(date) {
 
 .sermon-card h3 {
   margin: 0;
-  color: var(
-    --color-navy-deep,
-    #0d2137
-  );
+  color: var(--color-heading);
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.45;
@@ -436,7 +429,7 @@ function formatDate(date) {
 
 .sermon-card__date {
   margin: 0.55rem 0 1.1rem;
-  color: rgba(13, 33, 55, 0.45);
+  color: var(--color-text-faint);
   font-size: 0.7rem;
 }
 
@@ -457,7 +450,7 @@ function formatDate(date) {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  color: rgba(13, 33, 55, 0.45);
+  color: var(--color-text-faint);
   font-size: 0.7rem;
 }
 
@@ -493,7 +486,7 @@ function formatDate(date) {
 .sermon-card__listen {
   background: var(
     --color-navy-deep,
-    #0d2137
+    #16324a
   );
   color: #ffffff;
   cursor: pointer;
@@ -506,7 +499,7 @@ function formatDate(date) {
   );
   color: var(
     --color-navy-deep,
-    #0d2137
+    #16324a
   );
 }
 
@@ -515,10 +508,7 @@ function formatDate(date) {
     --color-border,
     rgba(13, 33, 55, 0.1)
   );
-  color: var(
-    --color-navy-deep,
-    #0d2137
-  );
+  color: var(--color-heading);
 }
 
 .sermon-card__details:hover {

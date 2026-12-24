@@ -8,7 +8,7 @@
     </div>
 
     <!-- Title -->
-    <h2 :class="['section-heading mb-4', dark ? '!text-white' : '']">{{ title }}</h2>
+    <h2 :class="['section-heading section-title__heading mb-4', dark ? '!text-white' : '']">{{ title }}</h2>
 
     <!-- Yellow divider — solid, no gradient -->
     <div class="h-[3px] w-14 rounded-full mb-5 mx-auto bg-yellow-500" />
@@ -29,3 +29,12 @@ defineProps({
   dark:     { type: Boolean, default: false },
 })
 </script>
+
+<style scoped>
+.section-title__heading {
+  width: 100%;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+</style>

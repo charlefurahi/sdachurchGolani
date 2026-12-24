@@ -212,9 +212,8 @@ const props = defineProps({
   }
 })
 
-const BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace('/api/v1', '') ||
-  'http://127.0.0.1:8000'
+import { API_ORIGIN } from '@/services/api'
+const BASE_URL = API_ORIGIN
 
 const bannerFailed = ref(false)
 
@@ -265,8 +264,8 @@ const accentColor = computed(() =>
 const placeholderGradient = computed(() => {
   return `linear-gradient(
     135deg,
-    #0d2137 0%,
-    #163f5e 100%
+    #f4f8fb 0%,
+    #dde8ef 100%
   )`
 })
 
@@ -399,7 +398,7 @@ const capacityPct = computed(() => {
 
   overflow: hidden;
 
-  background: #0d2137;
+  background: var(--color-bg-alt);
 
   text-decoration: none;
 }
@@ -449,7 +448,7 @@ const capacityPct = computed(() => {
   padding: 0.4rem 0.7rem;
 
   background: #c9a227;
-  color: #0d2137;
+  color: #16324a;
 
   font-size: 0.65rem;
   font-weight: 700;
@@ -477,7 +476,7 @@ const capacityPct = computed(() => {
 
   padding: 0.4rem 0.7rem;
 
-  background: rgba(13, 33, 55, 0.9);
+  background: rgba(255, 255, 255, 0.92); color: var(--color-heading);
   color: #ffffff;
 
   font-size: 0.65rem;
@@ -514,7 +513,7 @@ const capacityPct = computed(() => {
 .event-card__date strong {
   display: block;
 
-  color: #0d2137;
+  color: var(--color-heading);
 
   font-family:
     'Cormorant Garamond',
@@ -572,7 +571,7 @@ const capacityPct = computed(() => {
 .event-card h3 {
   margin: 0;
 
-  color: #0d2137;
+  color: var(--color-heading);
 
   font-family:
     'Cormorant Garamond',
@@ -594,7 +593,7 @@ const capacityPct = computed(() => {
 .event-card__subtitle {
   margin: 0.55rem 0 0;
 
-  color: rgba(13, 33, 55, 0.55);
+  color: var(--color-text-muted);
 
   font-size: 0.78rem;
 }
@@ -602,7 +601,7 @@ const capacityPct = computed(() => {
 .event-card__speaker {
   margin: 0.7rem 0 0;
 
-  color: rgba(13, 33, 55, 0.65);
+  color: var(--color-text-muted);
 
   font-size: 0.82rem;
   font-weight: 600;
@@ -610,7 +609,7 @@ const capacityPct = computed(() => {
 
 .event-card__speaker span {
   font-weight: 400;
-  color: rgba(13, 33, 55, 0.45);
+  color: var(--color-text-faint);
 }
 
 .event-card__verse {
@@ -628,7 +627,7 @@ const capacityPct = computed(() => {
 .event-card__date-text {
   margin: 0.65rem 0 0;
 
-  color: rgba(13, 33, 55, 0.45);
+  color: var(--color-text-faint);
 
   font-size: 0.72rem;
 }
@@ -645,7 +644,7 @@ const capacityPct = computed(() => {
 
   margin-top: 0.8rem;
 
-  color: rgba(13, 33, 55, 0.55);
+  color: var(--color-text-muted);
 
   font-size: 0.72rem;
 }
@@ -671,7 +670,7 @@ const capacityPct = computed(() => {
 .event-card__description {
   margin: 0.8rem 0 0;
 
-  color: rgba(13, 33, 55, 0.58);
+  color: var(--color-text-muted);
 
   font-size: 0.78rem;
 
@@ -703,7 +702,7 @@ const capacityPct = computed(() => {
 }
 
 .event-card__registered {
-  color: rgba(13, 33, 55, 0.45);
+  color: var(--color-text-faint);
 
   font-size: 0.7rem;
 }
@@ -719,13 +718,13 @@ const capacityPct = computed(() => {
 
   margin-bottom: 0.3rem;
 
-  color: rgba(13, 33, 55, 0.45);
+  color: var(--color-text-faint);
 
   font-size: 0.65rem;
 }
 
 .event-card__capacity-top strong {
-  color: #0d2137;
+  color: var(--color-heading);
 }
 
 .event-card__capacity-bar {
@@ -754,7 +753,7 @@ const capacityPct = computed(() => {
 
   padding: 0 0.85rem;
 
-  background: #0d2137;
+  background: #16324a;
   color: #ffffff;
 
   font-size: 0.7rem;
@@ -769,7 +768,7 @@ const capacityPct = computed(() => {
 
 .event-card__details:hover {
   background: #c9a227;
-  color: #0d2137;
+  color: #16324a;
 }
 
 /* =========================================================
@@ -777,7 +776,7 @@ const capacityPct = computed(() => {
 ========================================================= */
 
 :global(.dark) .event-card {
-  background: #101f30;
+  background: var(--color-surface);
   border-color: rgba(255, 255, 255, 0.08);
 }
 

@@ -167,7 +167,7 @@ function initials(name = '') {
 
   overflow: hidden;
 
-  background: var(--color-navy);
+  background: var(--color-bg-alt);
 }
 
 .ministry-item__media img,

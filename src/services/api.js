@@ -1,6 +1,20 @@
 import axios from 'axios'
+import { OFFLINE_DEMO, offlineAdapter } from './offline'
 
-const BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1'
+const localBase = 'http://127.0.0.1:8000/api/v1'
+const productionBase = 'https://golanisdabackend-1.onrender.com/api/v1'
+const envBase = import.meta.env.VITE_API_BASE_URL
+// Production talks directly to Django. Ignore stale same-origin proxy paths
+// left in Vercel environment settings; keep user-supplied absolute API URLs.
+const configuredBase = (import.meta.env.PROD
+  ? (/^https?:\/\//i.test(envBase || '') ? envBase : productionBase)
+  : (envBase || localBase)
+).replace(/\/+$/, '')
+// Accept either the API root (https://backend.example.com/api/v1) or just
+// the backend origin (https://backend.example.com) in deployment settings.
+const BASE = /\/api\/v1$/i.test(configuredBase) ? configuredBase : `${configuredBase}/api/v1`
+export const API_BASE_URL = BASE
+export const API_ORIGIN = BASE.replace(/\/api\/v1$/i, '')
 
 export const MEDIA_BASE = BASE.replace(/\/api\/v1\/?$/, '')
 
@@ -8,6 +22,7 @@ const api = axios.create({
   baseURL: BASE,
   timeout: 30000,
   headers: { 'Content-Type': 'application/json' },
+  ...(OFFLINE_DEMO ? { adapter: offlineAdapter } : {}),
 })
 
 // Attach JWT access token to every request

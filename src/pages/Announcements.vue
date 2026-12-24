@@ -84,6 +84,8 @@
 import { computed, onMounted, ref } from 'vue'
 import AnnouncementCard from '@/components/home/AnnouncementCard.vue'
 import announcementService from '@/services/announcementService'
+import { API_ORIGIN } from '@/services/api'
+import { OFFLINE_DEMO } from '@/services/offline'
 import { announcements as demoAnnouncements, announcementCategories } from '@/data/announcements.js'
 
 const loading = ref(true)
@@ -122,7 +124,7 @@ function getPdfUrl(item) {
   // Demo PDFs live in /public and must stay on the frontend origin.
   if (src.startsWith('/demo/')) return src
 
-  const base = import.meta.env.VITE_API_BASE_URL?.replace(/\/api\/v1\/?$/, '') || ''
+  const base = API_ORIGIN
   return `${base}${src.startsWith('/') ? src : `/${src}`}`
 }
 
@@ -141,10 +143,17 @@ async function loadAnnouncements() {
     })
 
     const results = response?.results ?? (Array.isArray(response) ? response : [])
-    announcements.value = results.length ? results : demoAnnouncements
+    announcements.value = results.length
+      ? results
+      : (OFFLINE_DEMO ? demoAnnouncements : [])
   } catch (error) {
-    console.warn('Unable to load announcements from API. Using demo data.', error)
-    announcements.value = demoAnnouncements
+    if (OFFLINE_DEMO) {
+      console.warn('Unable to load announcements from API. Using demo data.', error)
+      announcements.value = demoAnnouncements
+    } else {
+      console.error('Unable to load announcements from API.', error)
+      announcements.value = []
+    }
   } finally {
     loading.value = false
   }
@@ -180,7 +189,7 @@ onMounted(loadAnnouncements)
   border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
   background: #fff;
-  color: #0d2137;
+  color: var(--color-heading);
   outline: none;
   padding: 0.7rem 1rem;
   font: inherit;

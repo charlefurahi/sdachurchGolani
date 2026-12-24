@@ -324,7 +324,7 @@
               class="home-value__icon"
               aria-hidden="true"
             >
-              ◎
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 6-6M16 6h2v2"/></svg>
             </span>
 
             <div>
@@ -349,7 +349,7 @@
               class="home-value__icon"
               aria-hidden="true"
             >
-              ✦
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
             </span>
 
             <div>
@@ -489,9 +489,20 @@
             class="worship-card"
           >
 
-            <span class="worship-card__day">
-              {{ service.day }}
-            </span>
+            <div class="worship-card__top">
+
+              <span class="worship-card__day">
+                {{ service.day }}
+              </span>
+
+              <span
+                class="worship-card__mode"
+                :class="`worship-card__mode--${service.mode.toLowerCase()}`"
+              >
+                {{ service.mode }}
+              </span>
+
+            </div>
 
             <h3 class="worship-card__title">
               {{ service.name }}
@@ -499,13 +510,31 @@
 
             <p class="worship-card__time">
 
-              {{ service.startTime }}
+              {{ service.startTime }} Hrs
 
               <span v-if="service.endTime">
-                – {{ service.endTime }}
+                – {{ service.endTime }} Hrs
               </span>
 
             </p>
+
+            <p
+              v-if="service.location"
+              class="worship-card__location"
+            >
+              {{ service.location }}
+            </p>
+
+            <a
+              v-if="service.joinUrl"
+              :href="service.joinUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="worship-card__join"
+            >
+              Join
+              <span aria-hidden="true">→</span>
+            </a>
 
           </article>
 
@@ -675,10 +704,7 @@ async function loadSermons() {
 
     const list = res?.results ?? res
 
-    sermons.value =
-      Array.isArray(list) && list.length
-        ? list.slice(0, 3)
-        : demoSermons.slice(0, 3)
+    sermons.value = Array.isArray(list) ? list.slice(0, 3) : []
 
   } catch {
     sermons.value = demoSermons.slice(0, 3)
@@ -713,10 +739,7 @@ async function loadEvents() {
 
     const list = res?.results ?? res
 
-    events.value =
-      Array.isArray(list) && list.length
-        ? list.slice(0, 3)
-        : demoEvents.slice(0, 3)
+    events.value = Array.isArray(list) ? list.slice(0, 3) : []
 
   } catch {
     events.value = demoEvents.slice(0, 3)
@@ -741,10 +764,7 @@ async function loadAnnouncements() {
 
     const list = res?.results ?? res
 
-    announcements.value =
-      Array.isArray(list) && list.length
-        ? list.slice(0, 3)
-        : demoAnnouncements.slice(0, 3)
+    announcements.value = Array.isArray(list) ? list.slice(0, 3) : []
 
   } catch {
     announcements.value = demoAnnouncements.slice(0, 3)
@@ -786,7 +806,7 @@ onMounted(() => {
   position: relative;
   z-index: 0;
   min-height: 100%;
-  background: var(--color-white);
+  background: var(--color-bg);
 }
 
 
@@ -803,8 +823,8 @@ onMounted(() => {
   background-image:
     linear-gradient(
       180deg,
-      rgba(9, 29, 43, 0.74),
-      rgba(9, 29, 43, 0.88)
+      rgba(22, 50, 74, 0.80),
+      rgba(16, 38, 56, 0.92)
     ),
     var(--home-bg-image);
 
@@ -821,7 +841,7 @@ onMounted(() => {
 ========================================================= */
 
 .home-section {
-  background: var(--color-white);
+  background: var(--color-bg);
 }
 
 .home-section--alt {
@@ -858,7 +878,7 @@ onMounted(() => {
   align-items: center;
   gap: 0.4rem;
 
-  color: var(--color-navy-deep);
+  color: var(--color-heading);
 
   font-size: 0.86rem;
   font-weight: 600;
@@ -1078,8 +1098,8 @@ onMounted(() => {
   background:
     linear-gradient(
       135deg,
-      rgba(9, 29, 43, 0.88),
-      rgba(9, 29, 43, 0.68)
+      rgba(22, 50, 74, 0.86),
+      rgba(22, 50, 74, 0.62)
     ),
     var(--home-bg-image);
 
@@ -1095,8 +1115,8 @@ onMounted(() => {
   background:
     linear-gradient(
       90deg,
-      rgba(9, 29, 43, 0.92),
-      rgba(9, 29, 43, 0.58)
+      rgba(16, 38, 56, 0.90),
+      rgba(22, 50, 74, 0.45)
     );
 }
 
@@ -1249,8 +1269,7 @@ onMounted(() => {
 .home-worship__grid {
   display: grid;
 
-  grid-template-columns:
-    repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 1px;
 
@@ -1265,6 +1284,8 @@ onMounted(() => {
 }
 
 .worship-card {
+  min-width: 0;
+
   background: var(--color-navy-dark);
 
   padding: 1.5rem 1.25rem;
@@ -1279,6 +1300,15 @@ onMounted(() => {
   background: rgba(255, 255, 255, 0.05);
 }
 
+.worship-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+
+  margin-bottom: 0.9rem;
+}
+
 .worship-card__day {
   color: var(--color-gold);
 
@@ -1288,7 +1318,32 @@ onMounted(() => {
   letter-spacing: 0.1em;
   text-transform: uppercase;
 
-  margin-bottom: 0.9rem;
+  white-space: nowrap;
+}
+
+.worship-card__mode {
+  flex-shrink: 0;
+
+  padding: 0.2rem 0.55rem;
+
+  border-radius: 999px;
+
+  font-size: 0.62rem;
+  font-weight: 700;
+
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.worship-card__mode--physical {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.worship-card__mode--virtual {
+  background: var(--color-gold-10);
+  color: var(--color-gold);
 }
 
 .worship-card__title {
@@ -1297,6 +1352,8 @@ onMounted(() => {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.3;
+
+  overflow-wrap: break-word;
 }
 
 .worship-card__time {
@@ -1306,6 +1363,41 @@ onMounted(() => {
   color: rgba(255, 255, 255, 0.65);
 
   font-size: 0.84rem;
+  line-height: 1.5;
+
+  overflow-wrap: break-word;
+}
+
+.worship-card__location {
+  margin-top: 0.2rem;
+
+  color: rgba(255, 255, 255, 0.45);
+
+  font-size: 0.76rem;
+}
+
+.worship-card__join {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  margin-top: 0.8rem;
+  padding: 0.4rem 0;
+
+  color: var(--color-gold);
+
+  font-size: 0.82rem;
+  font-weight: 700;
+
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  transition: gap 0.2s ease, color 0.2s ease;
+}
+
+.worship-card__join:hover {
+  gap: 0.55rem;
+  color: var(--color-gold-soft, var(--color-gold));
 }
 
 .home-worship__cta {
@@ -1380,105 +1472,17 @@ onMounted(() => {
 
 
 /* =========================================================
-   FOOTER
-   IMPORTANT:
-   Footer is rendered by DefaultLayout OUTSIDE Home.vue.
-   Therefore we target it globally here.
-========================================================= */
-
-:global(.app-footer),
-:global(.site-footer),
-:global(footer.app-footer),
-:global(footer.site-footer) {
-  position: relative;
-  isolation: isolate;
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(5, 20, 30, 0.88),
-      rgba(5, 20, 30, 0.95)
-    ),
-    url('@/assets/images/worship-crowd.png');
-
-  background-size: cover;
-  background-position: center;
-
-  color: var(--color-white);
-}
-
-
-/* Footer overlay */
-
-:global(.app-footer::before),
-:global(.site-footer::before),
-:global(footer.app-footer::before),
-:global(footer.site-footer::before) {
-  content: '';
-
-  position: absolute;
-  inset: 0;
-
-  z-index: -1;
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(9, 29, 43, 0.35),
-      rgba(5, 20, 30, 0.7)
-    );
-
-  pointer-events: none;
-}
-
-
-/* Make footer contents stay above overlay */
-
-:global(.app-footer > *),
-:global(.site-footer > *),
-:global(footer.app-footer > *),
-:global(footer.site-footer > *) {
-  position: relative;
-  z-index: 2;
-}
-
-
-/* Footer text */
-
-:global(.app-footer h1),
-:global(.app-footer h2),
-:global(.app-footer h3),
-:global(.app-footer h4),
-:global(.site-footer h1),
-:global(.site-footer h2),
-:global(.site-footer h3),
-:global(.site-footer h4) {
-  color: var(--color-white);
-}
-
-:global(.app-footer p),
-:global(.site-footer p) {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-:global(.app-footer a),
-:global(.site-footer a) {
-  color: rgba(255, 255, 255, 0.82);
-
-  transition:
-    color 0.2s ease,
-    opacity 0.2s ease;
-}
-
-:global(.app-footer a:hover),
-:global(.site-footer a:hover) {
-  color: var(--color-gold);
-}
-
-
-/* =========================================================
    RESPONSIVE
 ========================================================= */
+
+@media (min-width: 640px) {
+
+  .home-worship__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+}
+
 
 @media (max-width: 900px) {
 
@@ -1532,8 +1536,207 @@ onMounted(() => {
       clamp(2rem, 10vw, 2.7rem);
   }
 
+  .home-worship__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .worship-card {
+    padding: 1.25rem 1.1rem;
+  }
+
 }
 
+
+
+/* =========================================================
+   POLISH — palette pass (navy #16324A · gold #F4D03F · light surfaces)
+========================================================= */
+
+/* Section headings: gold tick + short gold rule under the title */
+.home-section__head .section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-gold-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.home-section__head .section-tag::before {
+  content: '';
+  width: 26px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-gold);
+}
+.home-section__head .section-tag--light { color: var(--color-gold); }
+.home-section__title {
+  color: var(--color-heading);
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+  position: relative;
+  padding-bottom: 0.7rem;
+}
+.home-section__title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 54px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--color-gold), transparent);
+}
+.home-section__title--light { color: #fff; }
+
+/* "All …" links become small pills that fill gold on hover */
+.home-section__more {
+  position: relative;
+  overflow: hidden;
+  padding: 0.55rem 1.05rem;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-heading);
+  background: var(--color-surface);
+  isolation: isolate;
+}
+.home-section__more::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-gold);
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-section__more:hover { color: var(--color-navy); border-color: var(--color-gold); }
+.home-section__more:hover::before { transform: translateY(0); }
+:root.dark .home-section__more:hover { color: #16324a; }
+
+/* Preview cards: even gutters, lift on hover */
+.home-cards,
+.home-announcements { gap: clamp(1rem, 2vw, 1.6rem); }
+.home-cards > *,
+.home-announcements > * { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s; }
+.home-cards > *:hover,
+.home-announcements > *:hover { transform: translateY(-4px); }
+.home-skel { border-radius: var(--radius-lg); border: 1px solid var(--color-border); }
+.home-empty {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  border: 1.5px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+/* Story panels */
+.story-panel__title { font-weight: 800; }
+.story-panel__cta { box-shadow: 0 10px 24px rgba(244, 208, 63, 0.25); }
+
+/* About: mission / vision as light cards */
+.home-about__values { gap: 1.1rem; }
+.home-value {
+  padding: 1.35rem 1.4rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+}
+.home-value::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--color-gold);
+}
+.home-value:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--color-gold); }
+.home-value__icon { background: var(--color-gold); color: #16324a; width: 46px; height: 46px; }
+.home-value h3 { color: var(--color-heading); }
+
+/* Service hours: white cards on the navy band */
+.home-worship__grid {
+  gap: 1.1rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.worship-card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+}
+.worship-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: var(--color-gold);
+  transform: scaleX(0.25);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.worship-card:hover { background: var(--color-surface); transform: translateY(-5px); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.22); }
+.worship-card:hover::before { transform: scaleX(1); }
+.worship-card__day {
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: #16324a;
+}
+.worship-card__mode--physical { background: var(--color-bg-alt); color: var(--color-text-muted); }
+.worship-card__mode--virtual { background: var(--color-navy); color: #fff; }
+.worship-card__title { color: var(--color-heading); }
+.worship-card__time { color: var(--color-text-main); font-weight: 600; }
+.worship-card__location { color: var(--color-text-muted); }
+.worship-card__join { color: var(--color-heading); }
+.worship-card__join:hover { color: var(--color-gold-ink); }
+.home-worship__cta .story-panel__link { color: #fff; }
+
+/* Explore Golani: link rows become light cards */
+.home-next__nav { border-top: 0; gap: 0.75rem; }
+.next-link {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 1.1rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-heading);
+  box-shadow: var(--shadow-soft);
+  transition: color 0.35s, border-color 0.35s, box-shadow 0.35s, transform 0.35s;
+}
+.next-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-gold);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.next-link:hover { color: #16324a; padding-left: 1.25rem; border-color: var(--color-gold); transform: translateX(4px); }
+.next-link:hover::before { transform: translateX(0); }
+.next-link__arrow, .next-link:hover .next-link__arrow { color: var(--color-heading); }
+.next-link:hover .next-link__arrow { color: #16324a; }
+:root.dark .next-link:hover { color: #16324a; }
+
+@media (max-width: 600px) {
+  .home-section__more { padding: 0.45rem 0.9rem; font-size: 0.8rem; }
+  .home-value { padding: 1.1rem; }
+}
 
 /* =========================================================
    REDUCED MOTION

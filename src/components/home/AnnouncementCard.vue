@@ -158,7 +158,7 @@ defineEmits(['read-more'])
 ========================================================= */
 
 .announcement-card {
-  --navy: #0d2137;
+  --navy: #16324a;
   --navy-light: #16324a;
   --navy-dark: #0a1a2c;
   --navy-soft: #2c4a63;
@@ -242,7 +242,7 @@ defineEmits(['read-more'])
 ========================================================= */
 
 :global(.dark) .announcement-card {
-  background: #0a1622;
+  background: var(--color-surface);
 
   border-color: rgba(255, 255, 255, 0.07);
 
@@ -277,7 +277,7 @@ defineEmits(['read-more'])
     linear-gradient(
       135deg,
       #16324a 0%,
-      #0d2137 55%,
+      #16324a 55%,
       #0a1a2c 100%
     );
 }
@@ -691,7 +691,7 @@ defineEmits(['read-more'])
   margin: 0;
 
   color:
-    var(--color-text-main, #0d2137);
+    var(--color-text-main, #16324a);
 
   font-family:
     var(--font-heading, inherit);
@@ -783,7 +783,7 @@ defineEmits(['read-more'])
     rgba(13, 33, 55, 0.045);
 
   color:
-    var(--color-text-main, #0d2137);
+    var(--color-text-main, #16324a);
 
   border:
     1px solid var(--color-border, #e5e7eb);

@@ -317,6 +317,7 @@ import {
 } from '@/utils/index.js'
 
 import announcementService from '@/services/announcementService'
+import { OFFLINE_DEMO } from '@/services/offline'
 
 import {
   announcements as demoAnnouncements,
@@ -331,10 +332,8 @@ import pdfLogo from '@/assets/logos/pdf.png'
    API BASE URL
 ========================================================= */
 
-const BASE_URL =
-  import.meta.env.VITE_API_BASE_URL
-    ?.replace('/api/v1', '') ||
-  'http://127.0.0.1:8000'
+import { API_ORIGIN } from '@/services/api'
+const BASE_URL = API_ORIGIN
 
 
 const route = useRoute()
@@ -357,18 +356,11 @@ onMounted(async () => {
         route.params.id
       )
   } catch {
-    /*
-     * Backend unavailable or announcement
-     * doesn't exist in the API yet.
-     *
-     * Keep demo data fallback.
-     */
-    announcement.value =
-      demoAnnouncements.find(
-        (item) =>
-          String(item.id) ===
-          String(route.params.id)
-      ) || null
+    announcement.value = OFFLINE_DEMO
+      ? demoAnnouncements.find(
+          (item) => String(item.id) === String(route.params.id)
+        ) || null
+      : null
   } finally {
     loading.value = false
   }
@@ -398,7 +390,7 @@ const pdfUrl = computed(() => {
 
 /* =========================================================
    GOLANI SDA BRAND
-   Navy: #0d2137
+   Navy: #16324a
    Navy Dark: #0a1a2c
    Navy Soft: #2c4a63
    Gold: #f4d03f
@@ -419,7 +411,7 @@ const pdfUrl = computed(() => {
     var(--color-bg, #ffffff);
 
   color:
-    var(--color-text-main, #0d2137);
+    var(--color-text-main, #16324a);
 }
 
 :global(.dark) .announcement-detail {
@@ -519,7 +511,7 @@ const pdfUrl = computed(() => {
   margin: 0;
 
   color:
-    var(--color-text-main, #0d2137);
+    var(--color-text-main, #16324a);
 
   font-family:
     var(--font-heading, inherit);
@@ -601,8 +593,7 @@ const pdfUrl = computed(() => {
   border:
     1px solid rgba(13, 33, 55, 0.15);
 
-  color:
-    #0d2137;
+  color: var(--color-heading);
 }
 
 :global(.dark) .ad-badge--urgent {
@@ -665,7 +656,7 @@ const pdfUrl = computed(() => {
     linear-gradient(
       135deg,
       #16324a,
-      #0d2137
+      #16324a
     );
 
   border:
@@ -830,7 +821,7 @@ const pdfUrl = computed(() => {
   overflow: hidden;
 
   color:
-    #0d2137;
+    #16324a;
 
   background:
     #f4d03f;
@@ -1007,7 +998,7 @@ const pdfUrl = computed(() => {
   margin: 0;
 
   color:
-    var(--color-text-main, #0d2137);
+    var(--color-text-main, #16324a);
 
   font-family:
     var(--font-heading, inherit);
@@ -1032,8 +1023,7 @@ const pdfUrl = computed(() => {
 
   gap: 0.35rem;
 
-  color:
-    #0d2137;
+  color: var(--color-heading);
 
   font-size: 0.65rem;
 
@@ -1346,7 +1336,7 @@ const pdfUrl = computed(() => {
     linear-gradient(
       135deg,
       #16324a,
-      #0d2137
+      #16324a
     );
 
   color:
@@ -1369,7 +1359,7 @@ const pdfUrl = computed(() => {
   margin: 0;
 
   color:
-    var(--color-text-main, #0d2137);
+    var(--color-text-main, #16324a);
 
   font-family:
     var(--font-heading, inherit);

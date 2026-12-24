@@ -3,8 +3,11 @@ import { createPinia } from 'pinia'
 
 import App from './App.vue'
 import router from './router'
+import { installOfflineFetchGuard } from './services/offline'
 
 import './styles/main.css'
+
+installOfflineFetchGuard()
 
 const app = createApp(App)
 

@@ -37,8 +37,8 @@
 .page-hero {
   position: relative;
   padding: clamp(2.5rem, 6vw, 3.5rem) 0 clamp(1.75rem, 4vw, 2.5rem);
-  background: var(--color-navy-deep);
-  color: var(--color-white);
+  background: var(--gradient-page-hero);
+  color: var(--color-text-main);
   overflow: hidden;
 }
 
@@ -48,19 +48,20 @@
 }
 
 .page-hero .section-tag {
-  color: var(--color-gold);
+  color: var(--color-gold-ink);
 }
 
 .page-hero h1 {
-  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.8vw, 3.6rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  color: var(--color-white);
+  color: var(--color-footer);
 }
 
 .page-hero p {
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--color-text-muted);
 }
 
 .page-hero__breadcrumb {
@@ -70,7 +71,7 @@
 
 .page-hero__breadcrumb a,
 .page-hero__breadcrumb span {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--color-text-muted);
 }
 
 .page-hero__breadcrumb a:hover {
@@ -78,7 +79,7 @@
 }
 
 .page-hero__breadcrumb .current {
-  color: var(--color-white);
+  color: var(--color-footer);
   font-weight: 500;
 }
 
