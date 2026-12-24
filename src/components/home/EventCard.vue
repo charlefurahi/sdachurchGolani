@@ -249,7 +249,7 @@ const capacityPct = computed(() => {
   flex-direction: column;
   border-radius: 20px;
   overflow: hidden;
-  background: #fff;
+  background: var(--color-surface);
   border: 1px solid rgba(226,232,240,0.7);
   box-shadow: 0 2px 16px rgba(13,33,55,0.08);
   transition: box-shadow 0.3s, transform 0.3s;
@@ -325,7 +325,7 @@ const capacityPct = computed(() => {
   color: #fff;
   backdrop-filter: blur(4px);
 }
-.ec__badge--star  { background: #f4d03f; color: #16324a !important; }
+.ec__badge--star  { background: #f4d03f; color: #102638 !important; }
 .ec__badge--online { background: rgba(255,255,255,0.92); color: var(--color-heading) !important; }
 
 /* ── Speaker bubble (matches poster speaker photo) ───────────────────── */
@@ -434,7 +434,7 @@ const capacityPct = computed(() => {
 
 /* Info box — matches poster white rounded box with date/time/platform */
 .ec__info-box {
-  background: #f7fafc;
+  background: var(--color-surface-alt);
   border-radius: 10px;
   padding: 10px 12px;
   display: flex;
@@ -446,7 +446,7 @@ const capacityPct = computed(() => {
 .ec__info-icon { width:15px; height:15px; flex-shrink:0; }
 .ec__inline-icon { display:inline-block; width:14px; height:14px; vertical-align:-2px; }
 .ec__badge svg { width:13px; height:13px; flex:none; }
-.ec__info-text { color: #4a5568; font-weight: 500; }
+.ec__info-text { color: var(--color-heading); font-weight: 500; }
 .dark .ec__info-text { color: #9baac0; }
 
 /* Short description */
@@ -476,7 +476,7 @@ const capacityPct = computed(() => {
 
 .ec__capacity { flex: 1; min-width: 0; }
 .ec__capacity-bar-wrap { display: flex; flex-direction: column; gap: 4px; }
-.ec__capacity-bar { height: 4px; background: #e2e8f0; border-radius: 2px; overflow: hidden; }
+.ec__capacity-bar { height: 4px; background: var(--color-surface-alt); border-radius: 2px; overflow: hidden; }
 .dark .ec__capacity-bar { background: rgba(255,255,255,0.08); }
 .ec__capacity-fill { height: 100%; border-radius: 2px; transition: width 0.8s ease; }
 .ec__capacity-label { font-size: 10px; color: #a0aec0; font-weight: 600; }

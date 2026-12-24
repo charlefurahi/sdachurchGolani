@@ -1177,7 +1177,7 @@ watch(
 ========================================================= */
 
 .sermons-page {
-  background: #f5f4f0;
+  background: var(--color-surface-alt);
   color: var(--color-heading);
 }
 
@@ -1237,7 +1237,7 @@ watch(
 
 .sermons-notice-section {
   padding-top: 1.5rem;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .sermons-notice {
@@ -1248,7 +1248,7 @@ watch(
   padding: 1rem 1.1rem;
 
   border-left: 3px solid var(--color-gold, #c9a227);
-  background: #fbf8ec;
+  background: var(--color-surface-alt);
 
   color: var(--color-text-muted);
   font-size: 0.88rem;
@@ -1366,7 +1366,7 @@ watch(
 
   outline: none;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
   color: var(--color-heading);
 
@@ -1559,7 +1559,7 @@ watch(
 
   background: var(--color-gold, #c9a227);
 
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
 
   font-size: 0.56rem;
   font-weight: 700;
@@ -1568,7 +1568,7 @@ watch(
 }
 
 .sermon-card__status--featured {
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .sermon-card__duration {
@@ -1609,7 +1609,7 @@ watch(
 
   background: var(--color-gold, #c9a227);
 
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
 
   transition:
     opacity 0.25s ease,
@@ -1782,7 +1782,7 @@ watch(
 .sermon-card__listen:hover {
   background: var(--color-gold, #c9a227);
 
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
 }
 
 .sermon-card__details {
@@ -1816,7 +1816,7 @@ watch(
 
   background: var(--color-gold, #c9a227);
 
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
 
   font-family: inherit;
   font-size: 0.8rem;
@@ -1902,12 +1902,7 @@ watch(
   min-height: 240px;
 
   background:
-    linear-gradient(
-      90deg,
-      #eceae4 25%,
-      #f5f3ed 50%,
-      #eceae4 75%
-    );
+    var(--gradient-page-hero);
 
   background-size: 200% 100%;
 
@@ -1929,12 +1924,7 @@ watch(
   margin-bottom: 0.8rem;
 
   background:
-    linear-gradient(
-      90deg,
-      #eceae4 25%,
-      #f5f3ed 50%,
-      #eceae4 75%
-    );
+    var(--gradient-page-hero);
 
   background-size: 200% 100%;
 
@@ -2037,7 +2027,7 @@ watch(
 
   overflow: auto;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
   box-shadow:
     0 30px 80px
@@ -2151,7 +2141,7 @@ watch(
 
   margin: 1.5rem 0;
 
-  background: #f5f4f0;
+  background: var(--color-surface-alt);
 
   color: var(--color-text-muted);
 
@@ -2213,7 +2203,7 @@ watch(
   justify-content: center;
   gap: 1rem;
 
-  background: #f5f4f0;
+  background: var(--color-surface-alt);
 
   color: var(--color-text-muted);
 
@@ -2349,17 +2339,17 @@ watch(
   }
 }
 
-:global(.dark) .sermons-page { background:var(--color-bg); color:var(--color-text-main); }
-:global(.dark) .sermons-introduction,:global(.dark) .sermons-notice-section { background:var(--color-bg); }
-:global(.dark) .sermons-introduction__grid h2,:global(.dark) .sermon-library-heading h2 { color:#f2f6f8; }
-:global(.dark) .sermon-library-section { background:radial-gradient(circle,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/24px 24px,var(--color-bg-alt); }
-:global(.dark) .sermon-notice { border-color:#f4d03f; background:var(--color-surface); color:var(--color-text-main); }
-:global(.dark) .sermon-search input,:global(.dark) .sermon-filters select { border-color:var(--color-border-strong); background:var(--color-surface); color:var(--color-text-main); }
-:global(.dark) .sermon-card { border-color:var(--color-border); background:var(--color-surface); }
-:global(.dark) .sermon-card h3 { color:#f2f6f8; }
-:global(.dark) .sermon-card__speaker,:global(.dark) .sermon-card__date,:global(.dark) .sermon-card__views { color:var(--color-text-muted); }
-:global(.dark) .sermon-card__listen { background:var(--color-gold); color:#183248; }
-:global(.dark) .sermon-card__details { border-color:var(--color-border-strong); color:var(--color-text-main); }
+:root.dark .sermons-page { background:var(--color-bg); color:var(--color-text-main); }
+:root.dark .sermons-introduction,:root.dark .sermons-notice-section { background:var(--color-bg); }
+:root.dark .sermons-introduction__grid h2,:root.dark .sermon-library-heading h2 { color:#f2f6f8; }
+:root.dark .sermon-library-section { background:radial-gradient(circle,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/24px 24px,var(--color-bg-alt); }
+:root.dark .sermon-notice { border-color:#f4d03f; background:var(--color-surface); color:var(--color-text-main); }
+:root.dark .sermon-search input,:root.dark .sermon-filters select { border-color:var(--color-border-strong); background:var(--color-surface); color:var(--color-text-main); }
+:root.dark .sermon-card { border-color:var(--color-border); background:var(--color-surface); }
+:root.dark .sermon-card h3 { color:#f2f6f8; }
+:root.dark .sermon-card__speaker,:root.dark .sermon-card__date,:root.dark .sermon-card__views { color:var(--color-text-muted); }
+:root.dark .sermon-card__listen { background:var(--color-gold); color: #102638; }
+:root.dark .sermon-card__details { border-color:var(--color-border-strong); color:var(--color-text-main); }
 
 /* Give the library a familiar media-card rhythm with artwork above its details. */
 .sermon-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.35rem; }

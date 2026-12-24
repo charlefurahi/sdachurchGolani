@@ -1,0 +1,58 @@
+/* Dark theme: neutral surfaces, light text. Loaded last so it wins over utilities. */
+:root.dark .dark\:bg-navy-950, :root.dark .bg-gray-50 { background-color: var(--color-bg); }
+:root.dark .dark\:bg-navy-900, :root.dark .bg-white { background-color: var(--color-surface); }
+:root.dark .dark\:bg-navy-800, :root.dark .bg-gray-100 { background-color: var(--color-surface); }
+:root.dark .dark\:bg-navy-700, :root.dark .dark\:bg-navy-600, :root.dark .bg-gray-200 { background-color: var(--color-surface-alt); }
+:root.dark .dark\:hover\:bg-navy-700:hover, :root.dark .dark\:hover\:bg-navy-800:hover,
+:root.dark .hover\:bg-gray-50:hover, :root.dark .hover\:bg-gray-100:hover { background-color: var(--color-surface-alt); }
+:root.dark [class*="dark:border-navy"], :root.dark [class*="border-gray-"] { border-color: var(--color-border); }
+:root.dark .text-gray-900, :root.dark .text-gray-800, :root.dark .text-slate-900, :root.dark .text-navy-900,
+:root.dark .text-navy-800, :root.dark .text-navy-700, :root.dark .text-navy-600 { color: var(--color-heading) !important; }
+:root.dark .text-gray-700, :root.dark .text-gray-600, :root.dark .text-slate-600 { color: #d0d0d0 !important; }
+:root.dark .text-gray-500, :root.dark .text-gray-400, :root.dark .text-slate-400 { color: #ababab !important; }
+:root.dark .text-primary-500, :root.dark .text-primary-600, :root.dark .text-primary-700,
+:root.dark .text-blue-600, :root.dark .text-blue-700, :root.dark .text-blue-800 { color: #8ec5f0 !important; }
+:root.dark .admin-sidebar, :root.dark .admin-root header { background: var(--color-surface); }
+:root.dark .btn-primary, :root.dark .button--primary, :root.dark .site-nav .button--primary { color: #102638; }
+:root.dark .ministry-card, :root.dark .ministry-card.ministry-card, :root.dark .sermons-introduction.sermons-introduction,
+:root.dark .event-category-filter.event-category-filter button:not([class*="active"]),
+:root.dark .event-card__date.event-card__date { background: var(--color-surface); color: var(--color-text-main); }
+:root.dark .sermon-library-section.sermon-library-section, :root.dark .events-notice.events-notice { background: var(--color-bg-alt); color: var(--color-text-muted); }
+:root.dark .ministry-card__child.ministry-card__child { background: var(--color-surface-alt); }
+:root.dark .event-card__date strong { color: var(--color-heading); }
+:root.dark .event-card__date span { color: var(--color-gold); }
+:root.dark .sermon-card__duration.sermon-card__duration { background: rgba(0,0,0,.75); color: #fff; }
+:root.dark .event-card__status.event-card__status { color: #102638; }
+:root.dark .about-belief__body h3, :root.dark .about-leader__portrait span,
+:root.dark .featured-event__content h2, :root.dark section h2.text-navy-800 { color: var(--color-heading); }
+:root.dark .about-leader__portrait.about-leader__portrait { background: var(--color-surface-alt); }
+:root.dark .badge.bg-blue-50 { background: var(--color-surface-alt); color: var(--color-gold); }
+:root.dark .admin-sidebar__logout.admin-sidebar__logout { color: #ff9b9b; }
+:root.dark .font-heading.dark\:text-navy-800 { color: #777; }
+:root.dark .featured-event__badge.featured-event__badge { color: #102638; }
+:root.dark .admin-root .btn-primary { background-color: var(--color-gold); color: #102638; }
+
+/* Both themes: readability fixes. */
+.btn-primary { background-color: var(--color-gold); color: #102638; }
+.story-panel--light .story-panel__title, .story-panel--light .story-panel__copy, .story-panel--light .story-panel__link { color: var(--color-heading); }
+.story-panel--light .section-tag { color: var(--color-gold-ink); }
+.site-header.site-header--over-hero:not(.site-header--scrolled) { background: rgba(16, 38, 56, .66); }
+:root:not(.dark) .home-worship.home-worship { background-color: #16324a !important; }
+:root:not(.dark) .home-worship.home-worship :is(h1, h2, h3, .home-worship__grid ~ * p) { color: #fff; }
+:root.dark .event-card__media.event-card__media, :root.dark .featured-event__media.featured-event__media,
+:root.dark .ec__media, :root.dark .sermon-card__media.sermon-card__media { background: var(--color-surface-alt); }
+:root:not(.dark) .home-worship.home-worship .worship-card :is(h3, p) { color: #16324a; }
+:root:not(.dark) .home-worship.home-worship .worship-card p { color: #4b5a66; }
+:root:not(.dark) .home-worship.home-worship > * .section-tag.section-tag { color: #f4d03f; }
+:root:not(.dark) .text-gray-400 { color: #6b7280; }
+:root:not(.dark) .text-kicker.text-kicker, :root:not(.dark) .story-panel--light .section-tag.section-tag,
+:root:not(.dark) .sermon-card__category.sermon-card__category, :root:not(.dark) .sermon-card__scripture.sermon-card__scripture { color: #8a6d00; }
+.site-header.site-header--over-hero:not(.site-header--scrolled) .site-brand__name.site-brand__name { color: #fff; }
+:root:not(.dark) .section-tag.section-tag--light.section-tag--light { color: #8a6d00; }
+:root:not(.dark) .home-worship.home-worship .section-tag { color: #f4d03f; }
+:root:not(.dark) .page-hero__inner .back-link.back-link, :root:not(.dark) .page-hero__context.page-hero__context span { color: #16324a; }
+:root:not(.dark) .from-primary-700 h1.font-heading { color: #fff; }
+:root.dark .event-card__media.event-card__media, :root.dark .featured-event__media.featured-event__media { background: var(--color-surface-alt) !important; }
+:root.dark .event-card__media > :not(img):not([class*="date"]):not([class*="status"]) { background: transparent !important; }
+:root:not(.dark) .home-worship.home-worship .section-tag.section-tag.section-tag { color: #f4d03f; }
+.admin-root .btn-primary.btn-primary { background-color: var(--color-gold) !important; color: #102638 !important; }

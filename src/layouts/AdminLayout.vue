@@ -123,6 +123,6 @@ async function handleLogout() {
 .admin-sidebar__utility:hover { background:var(--color-bg-alt); color:var(--color-heading); }
 .admin-sidebar__logout { color:#b94141; }
 .admin-sidebar__logout:hover { background:rgba(185,65,65,.08); }
-:global(.dark) .admin-sidebar__link--active { background:rgba(244,208,63,.13); color:#f4d03f; }
-:global(.dark) .admin-sidebar__logout { color:#f09a9a; }
+:root.dark .admin-sidebar__link--active { background:rgba(244,208,63,.13); color:#f4d03f; }
+:root.dark .admin-sidebar__logout { color:#f09a9a; }
 </style>

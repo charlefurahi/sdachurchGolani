@@ -110,7 +110,7 @@ button {
 
 ::selection {
   background: var(--color-gold);
-  color: var(--color-navy-deep);
+  color: #102638;
 }
 
 /* ── Dark theme base coverage ──────────────────────────────────────────

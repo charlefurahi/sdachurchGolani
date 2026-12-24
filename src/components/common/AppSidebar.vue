@@ -232,8 +232,8 @@ onBeforeUnmount(() => {
   background: var(--color-bg-alt); color: var(--color-heading);
   transition: background 0.25s, color 0.25s, transform 0.25s;
 }
-.sidebar__pin-btn:hover, .sidebar__close-btn:hover { background: var(--color-gold); color: #16324a; transform: rotate(8deg); }
-.sidebar__pin-btn--active { background: var(--color-gold); color: #16324a; }
+.sidebar__pin-btn:hover, .sidebar__close-btn:hover { background: var(--color-gold); color: #102638; transform: rotate(8deg); }
+.sidebar__pin-btn--active { background: var(--color-gold); color: #102638; }
 @media (max-width: 960px) { .sidebar__pin-btn { display: none; } }
 
 /* Body */
@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
   width: 36px; height: 36px; flex-shrink: 0; display: grid; place-items: center; border-radius: 11px;
   background: var(--color-bg-alt); color: var(--color-heading); transition: background 0.25s, color 0.25s;
 }
-.sidebar__nav-icon--gold { background: var(--color-gold); color: #16324a; }
+.sidebar__nav-icon--gold { background: var(--color-gold); color: #102638; }
 .sidebar__nav-label { flex: 1; }
 .sidebar__nav-arrow { opacity: 0; transform: translateX(-4px); transition: opacity 0.25s, transform 0.25s; color: var(--color-text-faint); }
 .sidebar__nav-item:hover { background: var(--color-bg-alt); }
@@ -290,7 +290,7 @@ a.sidebar__contact-row:hover { color: var(--color-heading); }
 /* Theme switch */
 .sidebar__theme-btn { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px; cursor: pointer; background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text-main); font-size: 0.74rem; font-weight: 600; }
 .sidebar__theme-track { position: relative; width: 38px; height: 22px; border-radius: 999px; background: var(--color-border-strong); transition: background 0.3s; }
-.sidebar__theme-thumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--color-gold); color: #16324a; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.sidebar__theme-thumb { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--color-gold); color: #102638; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
 .sidebar__theme-btn.is-dark .sidebar__theme-track { background: var(--color-navy); }
 .sidebar__theme-btn.is-dark .sidebar__theme-thumb { transform: translateX(16px); }
 

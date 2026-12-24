@@ -1285,8 +1285,7 @@ onMounted(() => {
   background:
     var(--color-gold, #c9a227);
 
-  color:
-    var(--color-navy-deep, #16324a);
+  color: #102638;
 
   font-size: 0.63rem;
   font-weight: 700;
@@ -1838,7 +1837,7 @@ onMounted(() => {
   border-radius: 50%;
 
   background:
-    #f1f5f5;
+    var(--color-surface-alt);
 
   color: var(--color-heading);
 

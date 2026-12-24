@@ -359,11 +359,11 @@ onUnmounted(() => clearInterval(timer))
 }
 .hero__cta--fill {
   background: rgba(255,255,255,0.92);
-  color: #16324a;
+  color: var(--color-heading);
   border-color: transparent;
 }
 .hero__cta--fill:hover {
-  background: #fff;
+  background: var(--color-surface);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0,0,0,0.3);
 }
@@ -437,7 +437,7 @@ onUnmounted(() => clearInterval(timer))
   position: absolute;
   top: 0; left: 0; bottom: 0;
   width: 0%;
-  background: #fff;
+  background: var(--color-surface);
   border-radius: 2px;
   animation: dotFill linear forwards;
 }

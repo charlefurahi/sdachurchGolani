@@ -231,7 +231,7 @@ defineEmits(['read-more'])
   color: var(--navy);
 }
 
-:global(.dark) .announcement-card__pdf-button {
+:root.dark .announcement-card__pdf-button {
   border-color: rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.04);
   color: #fff;
@@ -241,7 +241,7 @@ defineEmits(['read-more'])
    DARK MODE
 ========================================================= */
 
-:global(.dark) .announcement-card {
+:root.dark .announcement-card {
   background: var(--color-surface);
 
   border-color: rgba(255, 255, 255, 0.07);
@@ -250,7 +250,7 @@ defineEmits(['read-more'])
     0 10px 32px rgba(0, 0, 0, 0.22);
 }
 
-:global(.dark) .announcement-card:hover {
+:root.dark .announcement-card:hover {
   border-color: rgba(244, 208, 63, 0.35);
 
   box-shadow:
@@ -714,7 +714,7 @@ defineEmits(['read-more'])
 }
 
 
-:global(.dark) .announcement-card__title {
+:root.dark .announcement-card__title {
   color: #ffffff;
 }
 
@@ -745,7 +745,7 @@ defineEmits(['read-more'])
 }
 
 
-:global(.dark) .announcement-card__description {
+:root.dark .announcement-card__description {
   color: #aebdca;
 }
 
@@ -872,8 +872,7 @@ defineEmits(['read-more'])
    DARK MODE BUTTON
 ========================================================= */
 
-:global(.dark)
-.announcement-card__bottom-button {
+:root.dark .announcement-card__bottom-button {
   background:
     rgba(255, 255, 255, 0.04);
 
@@ -884,8 +883,7 @@ defineEmits(['read-more'])
 }
 
 
-:global(.dark)
-.announcement-card__bottom-button:hover {
+:root.dark .announcement-card__bottom-button:hover {
   color: var(--navy);
 }
 

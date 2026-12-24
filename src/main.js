@@ -7,6 +7,7 @@ import { installOfflineFetchGuard } from './services/offline'
 
 import './styles/main.css'
 import './styles/media.css'
+import './styles/dark.css'
 
 installOfflineFetchGuard()
 

@@ -31,7 +31,7 @@
   --color-surface-alt: #eff4f7;
   --color-text-main: #1b2935;
   --color-text-muted: rgba(27, 41, 53, 0.70);
-  --color-text-faint: rgba(27, 41, 53, 0.50);
+  --color-text-faint: rgba(27, 41, 53, 0.66);
   --color-heading: #16324a;
   --color-border: rgba(22, 50, 74, 0.12);
   --color-border-strong: rgba(22, 50, 74, 0.22);
@@ -70,24 +70,27 @@
    Toggled by adding `.dark` to <html> (see stores/app.js). Every surface gets
    an intentional value; nothing is simply inverted. */
 :root.dark {
-  --color-bg: #0e1b27;
-  --color-bg-alt: #12263a;
-  --color-surface: #172f45;
-  --color-surface-alt: #1c3750;
-  --color-text-main: #eef3f7;
-  --color-text-muted: rgba(238, 243, 247, 0.76);
-  --color-text-faint: rgba(238, 243, 247, 0.55);
-  --color-heading: #ffffff;
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-border-strong: rgba(255, 255, 255, 0.22);
-  --color-footer: #183d58;
+  --color-bg: #121212;
+  --color-bg-alt: #181818;
+  --color-surface: #1e1e1e;
+  --color-surface-alt: #272727;
+  --color-text-main: #e8e8e8;
+  --color-text-muted: #b8b8b8;
+  --color-text-faint: #9a9a9a;
+  --color-heading: #f5f5f5;
+  --color-border: rgba(255,255,255,0.11);
+  --color-border-strong: rgba(255,255,255,0.22);
+  --color-footer: #0a0a0a;
   --color-gold-ink: #f4d03f;
+  --color-gold-dark: #f4d03f;
+  --gradient-page-hero: linear-gradient(135deg, #181818 0%, #1e1e1e 100%);
+  --gradient-navy: linear-gradient(135deg, #1e1e1e 0%, #181818 100%);
   --color-navy-05: rgba(255, 255, 255, 0.05);
   --color-navy-10: rgba(255, 255, 255, 0.10);
   --color-navy-20: rgba(255, 255, 255, 0.20);
 
-  --gradient-card-dark: linear-gradient(135deg, #172f45 0%, #1c3750 100%);
-  --gradient-card-light: linear-gradient(135deg, #172f45 0%, #1c3750 100%);
+  --gradient-card-dark: linear-gradient(135deg, #1e1e1e 0%, #272727 100%);
+  --gradient-card-light: linear-gradient(135deg, #1e1e1e 0%, #272727 100%);
 
   --shadow-soft: 0 12px 35px rgba(0, 0, 0, 0.35);
   --shadow-lift: 0 18px 50px rgba(0, 0, 0, 0.45);

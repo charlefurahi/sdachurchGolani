@@ -19,7 +19,7 @@
 
 .site-section--gold {
   background: var(--color-gold);
-  color: var(--color-navy-deep);
+  color: #102638;
 }
 
 .section-heading {
@@ -70,7 +70,7 @@
 
 .button--primary {
   background: var(--color-gold);
-  color: var(--color-navy-deep);
+  color: #102638;
 }
 
 .button--primary:hover {

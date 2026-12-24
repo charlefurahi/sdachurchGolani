@@ -273,10 +273,10 @@ onMounted(loadLeaders)
 </script>
 
 <style scoped>
-.leadership-quote { background: #edf3f3; color: var(--color-text-main); }
-.leadership-quote p:first-child { color: var(--color-footer); }
+.leadership-quote { background: var(--color-surface-alt); color: var(--color-text-main); }
+.leadership-quote p:first-child { color: var(--color-heading); }
 .leadership-quote p:last-child { color: #98700f; }
-:global(.dark) .leadership-quote { background:var(--color-bg-alt); }
-:global(.dark) .leadership-quote p:first-child { color:#f2f6f8; }
-:global(.dark) .leadership-quote p:last-child { color:#f4d03f; }
+:root.dark .leadership-quote { background:var(--color-bg-alt); }
+:root.dark .leadership-quote p:first-child { color:#f2f6f8; }
+:root.dark .leadership-quote p:last-child { color:#f4d03f; }
 </style>

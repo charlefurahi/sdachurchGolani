@@ -414,8 +414,8 @@ const pdfUrl = computed(() => {
     var(--color-text-main, #16324a);
 }
 
-:global(.dark) .announcement-detail {
-  background: #0a1622;
+:root.dark .announcement-detail {
+  background: var(--color-bg-alt);
 }
 
 
@@ -491,7 +491,7 @@ const pdfUrl = computed(() => {
   text-transform: uppercase;
 }
 
-:global(.dark) .badge-primary {
+:root.dark .badge-primary {
   background:
     rgba(244, 208, 63, 0.12);
 
@@ -526,7 +526,7 @@ const pdfUrl = computed(() => {
   letter-spacing: -0.035em;
 }
 
-:global(.dark) .announcement-detail__title {
+:root.dark .announcement-detail__title {
   color: #ffffff;
 }
 
@@ -596,7 +596,7 @@ const pdfUrl = computed(() => {
   color: var(--color-heading);
 }
 
-:global(.dark) .ad-badge--urgent {
+:root.dark .ad-badge--urgent {
   background:
     rgba(255, 255, 255, 0.08);
 
@@ -621,7 +621,7 @@ const pdfUrl = computed(() => {
     #8d7414;
 }
 
-:global(.dark) .ad-badge--pinned {
+:root.dark .ad-badge--pinned {
   background:
     rgba(244, 208, 63, 0.12);
 
@@ -820,8 +820,7 @@ const pdfUrl = computed(() => {
 
   overflow: hidden;
 
-  color:
-    #16324a;
+  color: #102638;
 
   background:
     #f4d03f;
@@ -856,7 +855,7 @@ const pdfUrl = computed(() => {
   transform: translateY(-2px);
 
   background:
-    #f7dd6d;
+    var(--color-surface-alt);
 
   border-color:
     #f7dd6d;
@@ -943,9 +942,9 @@ const pdfUrl = computed(() => {
     0 8px 28px rgba(13, 33, 55, 0.06);
 }
 
-:global(.dark) .announcement-preview {
+:root.dark .announcement-preview {
   background:
-    #0f2233;
+    var(--color-bg-alt);
 
   border-color:
     rgba(255, 255, 255, 0.07);
@@ -967,7 +966,7 @@ const pdfUrl = computed(() => {
     1px solid var(--color-border, #e5e7eb);
 }
 
-:global(.dark) .announcement-preview__header {
+:root.dark .announcement-preview__header {
   border-color:
     rgba(255, 255, 255, 0.07);
 }
@@ -988,7 +987,7 @@ const pdfUrl = computed(() => {
   text-transform: uppercase;
 }
 
-:global(.dark) .announcement-preview__eyebrow {
+:root.dark .announcement-preview__eyebrow {
   color:
     #f4d03f;
 }
@@ -1008,7 +1007,7 @@ const pdfUrl = computed(() => {
   font-weight: 700;
 }
 
-:global(.dark) .announcement-preview__header h2 {
+:root.dark .announcement-preview__header h2 {
   color:
     #ffffff;
 }
@@ -1044,12 +1043,12 @@ const pdfUrl = computed(() => {
     translateX(2px);
 }
 
-:global(.dark) .preview-link {
+:root.dark .preview-link {
   color:
     #ffffff;
 }
 
-:global(.dark) .preview-link:hover {
+:root.dark .preview-link:hover {
   color:
     #f4d03f;
 }
@@ -1061,12 +1060,12 @@ const pdfUrl = computed(() => {
   padding: 0.75rem;
 
   background:
-    #f1f4f6;
+    var(--color-surface-alt);
 }
 
-:global(.dark) .announcement-preview__frame-wrapper {
+:root.dark .announcement-preview__frame-wrapper {
   background:
-    #091927;
+    var(--color-bg-alt);
 }
 
 .announcement-preview__frame {
@@ -1083,7 +1082,7 @@ const pdfUrl = computed(() => {
   border-radius: 0.8rem;
 
   background:
-    #ffffff;
+    var(--color-surface);
 }
 
 .announcement-preview__hint {
@@ -1119,9 +1118,9 @@ const pdfUrl = computed(() => {
     0 8px 28px rgba(13, 33, 55, 0.05);
 }
 
-:global(.dark) .announcement-text {
+:root.dark .announcement-text {
   background:
-    #0f2233;
+    var(--color-bg-alt);
 
   border-color:
     rgba(255, 255, 255, 0.07);
@@ -1150,7 +1149,7 @@ const pdfUrl = computed(() => {
     1px solid rgba(212, 175, 31, 0.2);
 }
 
-:global(.dark) .announcement-text__icon {
+:root.dark .announcement-text__icon {
   background:
     rgba(244, 208, 63, 0.1);
 
@@ -1177,7 +1176,7 @@ const pdfUrl = computed(() => {
   white-space: pre-line;
 }
 
-:global(.dark) .announcement-text p {
+:root.dark .announcement-text p {
   color:
     #cbd5e1;
 }
@@ -1220,7 +1219,7 @@ const pdfUrl = computed(() => {
     translateX(-2px);
 }
 
-:global(.dark) .back-link:hover {
+:root.dark .back-link:hover {
   color:
     #f4d03f;
 }
@@ -1253,8 +1252,8 @@ const pdfUrl = computed(() => {
     loading 1.5s infinite;
 }
 
-:global(.dark) .loading-line,
-:global(.dark) .loading-document {
+:root.dark .loading-line,
+:root.dark .loading-document {
   background:
     linear-gradient(
       90deg,
@@ -1369,7 +1368,7 @@ const pdfUrl = computed(() => {
   font-weight: 700;
 }
 
-:global(.dark) .announcement-detail__empty h2 {
+:root.dark .announcement-detail__empty h2 {
   color:
     #ffffff;
 }

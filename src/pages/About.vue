@@ -208,24 +208,24 @@ const serviceTimes = [
 .about-history__copy p + p { margin-top:1rem; }
 .about-foundation, .about-leadership { background: var(--color-bg-alt); }
 .about-foundation__card { padding:2rem; background:var(--color-surface); border-color:var(--color-border); }
-.about-foundation__icon { display:grid; place-items:center; width:3.25rem; height:3.25rem; margin-bottom:1.2rem; border-radius:1rem; color:var(--color-footer); background:rgba(210,177,91,.16); }
+.about-foundation__icon { display:grid; place-items:center; width:3.25rem; height:3.25rem; margin-bottom:1.2rem; border-radius:1rem; color: var(--color-heading); background:rgba(210,177,91,.16); }
 .about-foundation__icon svg { width:1.7rem; height:1.7rem; }
 .about-beliefs__grid,.about-leadership__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(1.5rem,4vw,3.5rem); row-gap:3.5rem; }
 .about-belief { min-width:0; text-align:center; }
 .about-belief__visual { display:flex; flex-direction:column; align-items:center; }
-.about-belief__image-wrap { position:relative; width:min(100%,12rem); aspect-ratio:1; margin:0 auto 1rem; overflow:hidden; border:8px solid #e1e4e1; border-radius:50%; background:#e8eeed; }
+.about-belief__image-wrap { position:relative; width:min(100%,12rem); aspect-ratio:1; margin:0 auto 1rem; overflow:hidden; border:8px solid #e1e4e1; border-radius:50%; background:var(--color-surface-alt); }
 .about-belief__image { width:100%; height:100%; object-fit:cover; border-radius:50%; transition:transform .45s ease; }
 .about-belief:hover .about-belief__image { transform:scale(1.06); }
-.about-belief__number { position:relative; z-index:1; display:inline-grid; place-items:center; min-width:2.4rem; height:2rem; margin:0 auto .65rem; padding:0 .65rem; border:1px solid rgba(16,38,56,.14); border-radius:999px; background:var(--color-gold); color:#102638; font-size:.76rem; font-weight:800; line-height:1; box-shadow:0 3px 10px rgba(16,38,56,.12); }
+.about-belief__number { position:relative; z-index:1; display:inline-grid; place-items:center; min-width:2.4rem; height:2rem; margin:0 auto .65rem; padding:0 .65rem; border:1px solid rgba(16,38,56,.14); border-radius:999px; background:var(--color-gold); color: #102638; font-size:.76rem; font-weight:800; line-height:1; box-shadow:0 3px 10px rgba(16,38,56,.12); }
 .about-belief__body { max-width:22rem; margin-inline:auto; padding:.2rem .5rem; }
-.about-belief__body h3 { margin:0 0 .45rem; font-size:1.12rem; font-weight:700; color:var(--color-footer); }
+.about-belief__body h3 { margin:0 0 .45rem; font-size:1.12rem; font-weight:700; color: var(--color-heading); }
 .about-belief__body p { color:var(--color-text-muted); font-size:.9rem; line-height:1.6; }
 .about-leader { min-width:0; padding-bottom:.25rem; }
-.about-leader__portrait { display:grid; place-items:center; width:min(100%,11rem); aspect-ratio:1; margin:0 auto .5rem; overflow:hidden; border:7px solid #e1e4e1; border-radius:50%; background:linear-gradient(135deg,#e7efed,#f7ecd0); color:var(--color-footer); font-family:var(--font-display); font-size:4rem; font-weight:700; }
+.about-leader__portrait { display:grid; place-items:center; width:min(100%,11rem); aspect-ratio:1; margin:0 auto .5rem; overflow:hidden; border:7px solid #e1e4e1; border-radius:50%; background:var(--gradient-page-hero); color: var(--color-heading); font-family:var(--font-display); font-size:4rem; font-weight:700; }
 .about-leader__portrait img { width:100%; height:100%; object-fit:cover; }
 .about-leader .p-5 { padding:1rem .5rem !important; }
-:global(.dark) .about-foundation__icon { color:#f1d68e; background:rgba(244,208,63,.12); }
-:global(.dark) .about-belief__image-wrap,:global(.dark) .about-leader__portrait { border-color:#394548; }
+:root.dark .about-foundation__icon { color:#f1d68e; background:rgba(244,208,63,.12); }
+:root.dark .about-belief__image-wrap,:root.dark .about-leader__portrait { border-color:#394548; }
 .about-leadership__empty { padding:2rem; border:1px solid var(--color-border); border-radius:1rem; background:var(--color-surface); color:var(--color-text-muted); text-align:center; }
 @media(max-width:900px) { .about-beliefs__grid,.about-leadership__grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.5rem 1rem; } .about-belief__image-wrap { width:min(100%,10rem); } }
 @media(max-width:560px) {

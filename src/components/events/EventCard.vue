@@ -363,7 +363,7 @@ const capacityPct = computed(() => {
   height: 100%;
   overflow: hidden;
 
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid rgba(13, 33, 55, 0.08);
 
   box-shadow:
@@ -448,7 +448,7 @@ const capacityPct = computed(() => {
   padding: 0.4rem 0.7rem;
 
   background: #c9a227;
-  color: #16324a;
+  color: var(--color-heading);
 
   font-size: 0.65rem;
   font-weight: 700;
@@ -459,7 +459,7 @@ const capacityPct = computed(() => {
 }
 
 .event-card__status--featured {
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 /* =========================================================
@@ -502,7 +502,7 @@ const capacityPct = computed(() => {
 
   padding: 0.45rem 0.65rem;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
   text-align: center;
 
@@ -733,7 +733,7 @@ const capacityPct = computed(() => {
 
   overflow: hidden;
 
-  background: #eceae4;
+  background: var(--color-surface-alt);
 }
 
 .event-card__capacity-bar div {
@@ -768,37 +768,37 @@ const capacityPct = computed(() => {
 
 .event-card__details:hover {
   background: #c9a227;
-  color: #16324a;
+  color: var(--color-heading);
 }
 
 /* =========================================================
    DARK MODE
 ========================================================= */
 
-:global(.dark) .event-card {
+:root.dark .event-card {
   background: var(--color-surface);
   border-color: rgba(255, 255, 255, 0.08);
 }
 
-:global(.dark) .event-card h3 {
+:root.dark .event-card h3 {
   color: #ffffff;
 }
 
-:global(.dark) .event-card__speaker,
-:global(.dark) .event-card__meta,
-:global(.dark) .event-card__description {
+:root.dark .event-card__speaker,
+:root.dark .event-card__meta,
+:root.dark .event-card__description {
   color: rgba(255, 255, 255, 0.62);
 }
 
-:global(.dark) .event-card__date-text {
+:root.dark .event-card__date-text {
   color: rgba(255, 255, 255, 0.4);
 }
 
-:global(.dark) .event-card__footer {
+:root.dark .event-card__footer {
   border-color: rgba(255, 255, 255, 0.08);
 }
 
-:global(.dark) .event-card__capacity-top strong {
+:root.dark .event-card__capacity-top strong {
   color: #ffffff;
 }
 

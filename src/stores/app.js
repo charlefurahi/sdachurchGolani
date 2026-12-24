@@ -43,7 +43,7 @@ export const useAppStore = defineStore('app', () => {
     }
 
     const themeColor = document.getElementById('site-theme-color')
-    if (themeColor) themeColor.content = isDark.value ? '#102638' : '#fafbfc'
+    if (themeColor) themeColor.content = isDark.value ? '#121212' : '#fafbfc'
   }
 
   function toggleMenu() { isMenuOpen.value = !isMenuOpen.value }

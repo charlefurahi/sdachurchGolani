@@ -188,7 +188,7 @@ onMounted(loadAnnouncements)
   min-height: 48px;
   border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
-  background: #fff;
+  background: var(--color-surface);
   color: var(--color-heading);
   outline: none;
   padding: 0.7rem 1rem;
@@ -203,9 +203,9 @@ onMounted(loadAnnouncements)
   box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.12);
 }
 
-:global(.dark) .announcement-search input,
-:global(.dark) .announcement-select {
-  background: #0f2233;
+:root.dark .announcement-search input,
+:root.dark .announcement-select {
+  background: var(--color-bg-alt);
   border-color: rgba(255, 255, 255, 0.09);
   color: #fff;
 }
@@ -215,16 +215,16 @@ onMounted(loadAnnouncements)
   overflow: hidden;
   border: 1px solid #e8edf2;
   border-radius: 1.2rem;
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .announcement-skeleton > :first-child {
   height: 190px;
 }
 
-:global(.dark) .announcement-skeleton {
+:root.dark .announcement-skeleton {
   border-color: rgba(255, 255, 255, 0.07);
-  background: #0f2233;
+  background: var(--color-bg-alt);
 }
 
 .announcements-grid {

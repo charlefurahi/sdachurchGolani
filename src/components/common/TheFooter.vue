@@ -301,7 +301,7 @@ const serviceTimes = [
 
 .footer__social-btn:hover { transform: translateY(-3px); }
 .footer__social-btn--fb:hover { background: #1877f2; border-color: #1877f2; }
-.footer__social-btn--ig:hover { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); border-color: transparent; }
+.footer__social-btn--ig:hover { background: var(--gradient-page-hero); border-color: transparent; }
 .footer__social-btn--yt:hover { background: #ff0000; border-color: #ff0000; }
 .footer__social-btn--wa:hover { background: #25d366; border-color: #25d366; color: #fff; }
 .footer__social-btn--tt:hover { background: #010101; border-color: #69c9d0; }

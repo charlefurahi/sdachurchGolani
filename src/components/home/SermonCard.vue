@@ -242,7 +242,7 @@ function formatDate(date) {
   height: 220px;
   overflow: hidden;
   background:
-    linear-gradient(135deg, #f4f8fb, #dde8ef);
+    var(--gradient-page-hero);
 }
 
 .sermon-card__media > img {
@@ -319,7 +319,7 @@ function formatDate(date) {
   z-index: 2;
   padding: 0.38rem 0.62rem;
   background: var(--color-gold, #c9a227);
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
   font-size: 0.63rem;
   font-weight: 700;
   letter-spacing: 0.07em;
@@ -353,7 +353,7 @@ function formatDate(date) {
   opacity: 0;
   border-radius: 50%;
   background: var(--color-gold, #c9a227);
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
   transition:
     opacity 0.25s ease,
     transform 0.25s ease;

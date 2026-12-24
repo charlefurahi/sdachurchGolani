@@ -956,9 +956,9 @@ function resetDonation() {
 }
 
 .giving-account { background: var(--color-surface); border-color: var(--color-border); box-shadow: var(--shadow-soft); }
-.giving-account h3, .giving-account .text-white { color: var(--color-footer) !important; }
+.giving-account h3, .giving-account .text-white { color: var(--color-heading) !important; }
 .giving-account__note { background: var(--color-bg-alt); border-top: 1px solid var(--color-border); }
-:global(.dark) .giving-account { background: var(--color-surface); }
-:global(.dark) .giving-account h3, :global(.dark) .giving-account .text-white { color: #f2f6f8 !important; }
-:global(.dark) .giving-account__note { background: rgba(255,255,255,.04); border-color: var(--color-border); }
+:root.dark .giving-account { background: var(--color-surface); }
+:root.dark .giving-account h3, :root.dark .giving-account .text-white { color: #f2f6f8 !important; }
+:root.dark .giving-account__note { background: rgba(255,255,255,.04); border-color: var(--color-border); }
 </style>

@@ -223,6 +223,6 @@ onBeforeUnmount(() => {
   background: var(--color-bg-alt);
   color: var(--color-heading);
 }
-:global(.dark) .site-nav__dropdown-link:hover,
-:global(.dark) .site-nav__dropdown-link.router-link-active { background:var(--color-surface-alt); color:#fff; }
+:root.dark .site-nav__dropdown-link:hover,
+:root.dark .site-nav__dropdown-link.router-link-active { background:var(--color-surface-alt); color:#fff; }
 </style>

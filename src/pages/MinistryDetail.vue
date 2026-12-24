@@ -2147,7 +2147,7 @@ onMounted(() => {
 
 .dark .leader-card,
 .dark .child-card {
-  background: var(--color-navy-900, #122b43);
+  background: var(--color-navy-900, var(--color-surface));
   border-color: rgba(255,255,255,0.08);
 }
 

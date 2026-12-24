@@ -57,7 +57,7 @@
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  color: var(--color-footer);
+  color: var(--color-heading);
 }
 
 .page-hero p {
@@ -79,7 +79,7 @@
 }
 
 .page-hero__breadcrumb .current {
-  color: var(--color-footer);
+  color: var(--color-heading);
   font-weight: 500;
 }
 
@@ -200,7 +200,7 @@
   padding: 0.3rem 0.7rem;
   border-radius: 100px;
   background: var(--color-gold);
-  color: var(--color-navy-deep);
+  color: #102638;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.04em;

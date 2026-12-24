@@ -1056,7 +1056,7 @@ onMounted(() => {
   padding: 0.78rem 1.35rem;
 
   background: var(--color-gold);
-  color: var(--color-navy-deep);
+  color: #102638;
 
   border-radius: var(--radius-sm);
 
@@ -1609,7 +1609,7 @@ onMounted(() => {
   transform: translateY(101%);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.home-section__more:hover { color: var(--color-navy); border-color: var(--color-gold); }
+.home-section__more:hover { color: var(--color-heading); border-color: var(--color-gold); }
 .home-section__more:hover::before { transform: translateY(0); }
 :root.dark .home-section__more:hover { color: #16324a; }
 
@@ -1655,7 +1655,7 @@ onMounted(() => {
   background: var(--color-gold);
 }
 .home-value:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--color-gold); }
-.home-value__icon { background: var(--color-gold); color: #16324a; width: 46px; height: 46px; }
+.home-value__icon { background: var(--color-gold); color: #102638; width: 46px; height: 46px; }
 .home-value h3 { color: var(--color-heading); }
 
 /* Service hours: white cards on the navy band */
@@ -1693,7 +1693,7 @@ onMounted(() => {
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   background: var(--color-gold);
-  color: #16324a;
+  color: #102638;
 }
 .worship-card__mode--physical { background: var(--color-bg-alt); color: var(--color-text-muted); }
 .worship-card__mode--virtual { background: var(--color-navy); color: #fff; }
@@ -1727,10 +1727,10 @@ onMounted(() => {
   transform: translateX(-101%);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.next-link:hover { color: #16324a; padding-left: 1.25rem; border-color: var(--color-gold); transform: translateX(4px); }
+.next-link:hover { color: var(--color-heading); padding-left: 1.25rem; border-color: var(--color-gold); transform: translateX(4px); }
 .next-link:hover::before { transform: translateX(0); }
 .next-link__arrow, .next-link:hover .next-link__arrow { color: var(--color-heading); }
-.next-link:hover .next-link__arrow { color: #16324a; }
+.next-link:hover .next-link__arrow { color: var(--color-heading); }
 :root.dark .next-link:hover { color: #16324a; }
 
 @media (max-width: 600px) {

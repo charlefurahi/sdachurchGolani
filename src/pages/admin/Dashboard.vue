@@ -320,12 +320,12 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.admin-welcome { border:1px solid var(--color-border); background:linear-gradient(125deg,#fffdf7 0%,#edf3f3 100%); box-shadow:var(--shadow-soft); }
+.admin-welcome { border:1px solid var(--color-border); background:var(--gradient-page-hero); box-shadow:var(--shadow-soft); }
 .admin-welcome h2 { color:var(--color-heading); }
 .admin-welcome__eyebrow { color:var(--color-gold-dark); font-weight:700; letter-spacing:.04em; }
 .admin-welcome__copy { color:var(--color-text-muted); }
-:global(.dark) .admin-welcome { background:linear-gradient(125deg,#172f45 0%,#1e3d53 100%); border-color:var(--color-border); }
-:global(.dark) .admin-welcome h2 { color:#f2f6f8; }
-:global(.dark) .admin-welcome__eyebrow { color:#f4d03f; }
-:global(.dark) .admin-welcome__copy { color:#d9e3e9; }
+:root.dark .admin-welcome { background:linear-gradient(125deg,var(--color-surface) 0%,var(--color-surface) 100%); border-color:var(--color-border); }
+:root.dark .admin-welcome h2 { color:#f2f6f8; }
+:root.dark .admin-welcome__eyebrow { color:#f4d03f; }
+:root.dark .admin-welcome__copy { color:#d9e3e9; }
 </style>

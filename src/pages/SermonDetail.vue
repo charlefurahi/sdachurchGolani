@@ -1389,7 +1389,7 @@ watch(
 ========================================================= */
 
 .sermons-page {
-  background: #f5f4f0;
+  background: var(--color-surface-alt);
   color: var(--color-heading);
 }
 
@@ -1449,7 +1449,7 @@ watch(
 
 .sermons-notice-section {
   padding-top: 1.5rem;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .sermons-notice {
@@ -1460,7 +1460,7 @@ watch(
   padding: 1rem 1.1rem;
 
   border-left: 3px solid var(--color-gold, #c9a227);
-  background: #fbf8ec;
+  background: var(--color-surface-alt);
 
   color: var(--color-text-muted);
   font-size: 0.88rem;
@@ -1481,7 +1481,7 @@ watch(
 
 .featured-sermon-section {
   padding: 3.5rem 0 4rem;
-  background: linear-gradient(180deg, #faf7ee 0%, #f6f0df 100%);
+  background: var(--gradient-page-hero);
   border-top: 1px solid rgba(201, 162, 39, 0.18);
   border-bottom: 1px solid rgba(201, 162, 39, 0.18);
 }
@@ -2063,7 +2063,7 @@ watch(
 
   outline: none;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
   color: var(--color-heading);
 
@@ -2113,7 +2113,7 @@ watch(
 
   border: 1px solid rgba(13, 33, 55, 0.1);
 
-  background: #ffffff;
+  background: var(--color-surface);
 
   transition:
     transform 0.3s ease,
@@ -2245,7 +2245,7 @@ watch(
 
   background: var(--color-gold, #c9a227);
 
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
 
   font-size: 0.65rem;
   font-weight: 700;
@@ -2254,7 +2254,7 @@ watch(
 }
 
 .sermon-card__status--featured {
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .sermon-card__duration {
@@ -2295,7 +2295,7 @@ watch(
 
   background: var(--color-gold, #c9a227);
 
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
 
   transition:
     opacity 0.25s ease,
@@ -2460,7 +2460,7 @@ watch(
 .sermon-card__listen:hover {
   background: var(--color-gold, #c9a227);
 
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
 }
 
 .sermon-card__details {
@@ -2494,7 +2494,7 @@ watch(
 
   background: var(--color-gold, #c9a227);
 
-  color: var(--color-navy-deep, #16324a);
+  color: #102638;
 
   font-family: inherit;
   font-size: 0.8rem;
@@ -2603,19 +2603,14 @@ watch(
   border:
     1px solid rgba(13, 33, 55, 0.08);
 
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .sermon-skeleton__image {
   height: 220px;
 
   background:
-    linear-gradient(
-      90deg,
-      #eceae4 25%,
-      #f5f3ed 50%,
-      #eceae4 75%
-    );
+    var(--gradient-page-hero);
 
   background-size: 200% 100%;
 
@@ -2633,12 +2628,7 @@ watch(
   margin-bottom: 0.8rem;
 
   background:
-    linear-gradient(
-      90deg,
-      #eceae4 25%,
-      #f5f3ed 50%,
-      #eceae4 75%
-    );
+    var(--gradient-page-hero);
 
   background-size: 200% 100%;
 
@@ -2866,7 +2856,7 @@ watch(
 
   overflow: auto;
 
-  background: #ffffff;
+  background: var(--color-surface);
 
   box-shadow:
     0 30px 80px
@@ -2980,7 +2970,7 @@ watch(
 
   margin: 1.5rem 0;
 
-  background: #f5f4f0;
+  background: var(--color-surface-alt);
 
   color: var(--color-text-muted);
 
@@ -3042,7 +3032,7 @@ watch(
   justify-content: center;
   gap: 1rem;
 
-  background: #f5f4f0;
+  background: var(--color-surface-alt);
 
   color: var(--color-text-muted);
 
