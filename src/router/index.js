@@ -22,6 +22,9 @@ const Announcements = () => import('@/pages/Announcements.vue')
 const AnnouncementDetail = () => import('@/pages/AnnouncementDetail.vue')
 const Gallery = () => import('@/pages/Gallery.vue')
 const Donations = () => import('@/pages/Donations.vue')
+// Set to true when the church is ready to publish its giving accounts.
+const GIVING_OPEN = false
+const GivingSoon = () => import('@/pages/GivingComingSoon.vue')
 const Contact = () => import('@/pages/Contact.vue')
 const Leadership = () => import('@/pages/Leadership.vue')
 const LeaderDetail = () => import('@/pages/LeaderDetail.vue')
@@ -260,7 +263,7 @@ const routes = [
       {
         path: 'give',
         name: 'Donations',
-        component: Donations,
+        component: GIVING_OPEN ? Donations : GivingSoon,
         meta: {
           title: 'Give / Donate'
         }

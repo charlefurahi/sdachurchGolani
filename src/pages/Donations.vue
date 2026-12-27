@@ -693,8 +693,8 @@ import { OFFLINE_DEMO } from '@/services/offline.js'
 |
 */
 
-const CHURCH_EMAIL = 'your-church-email@example.com'
-const CHURCH_PHONE = '255000000000'
+const CHURCH_EMAIL = 'golaniadventistchurch@gmail.com'
+const CHURCH_PHONE = '255755794664'
 
 
 /*
