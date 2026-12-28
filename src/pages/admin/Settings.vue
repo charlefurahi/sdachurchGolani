@@ -5,10 +5,10 @@
       <h3 class="font-semibold text-navy-800 dark:text-white mb-4">Church Information</h3>
       <div><label class="label">Church Name</label><input class="input" value="Golani Seventh-day Adventist Church" /></div>
       <div class="grid grid-cols-2 gap-4">
-        <div><label class="label">Phone</label><input class="input" value="+254 700 000 100" /></div>
-        <div><label class="label">Email</label><input class="input" value="info@golanisda.org" /></div>
+        <div><label class="label">Phone</label><input class="input" value="+255 755 794664" /></div>
+        <div><label class="label">Email</label><input class="input" value="golaniadventistchurch@gmail.com" /></div>
       </div>
-      <div><label class="label">Address</label><textarea class="textarea" rows="2">Golani Road, off Uhuru Highway, Nairobi, Kenya</textarea></div>
+      <div><label class="label">Address</label><textarea class="textarea" rows="2">Golani, near Mama Eliza Shopping Centre, Ubungo, Dar es Salaam. Mtaa wa Chuo Kikuu, S.L.P. 35675</textarea></div>
       <button class="btn-primary">Save Changes</button>
     </div>
     <div class="card p-6 space-y-4">

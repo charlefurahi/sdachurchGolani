@@ -99,8 +99,10 @@
             Pokea habari za wiki, matukio ya kanisa, na barua ya sala kila wiki.
           </p>
           <div class="footer__contact-list">
-            <p class="footer__contact-item">📞 +255 755 794664</p>
-            <p class="footer__contact-item">✉️ info@golanisda.org</p>
+            <p class="footer__contact-item">+255 755 794664</p>
+            <p class="footer__contact-item">golaniadventistchurch@gmail.com</p>
+            <p class="footer__contact-item">Golani, near Mama Eliza Shopping Centre, Ubungo, Dar es Salaam</p>
+            <p class="footer__contact-item">Mtaa wa Chuo Kikuu, S.L.P. 35675</p>
           </div>
           <form @submit.prevent="subscribe" class="footer__subscribe-form">
             <input
@@ -472,4 +474,7 @@ const serviceTimes = [
 @media (max-width: 640px) {
   .footer__bottom-inner { flex-direction: column; align-items: center; text-align: center; }
 }
+</style>
+<style scoped>
+.footer__contact-item { overflow-wrap: anywhere; }
 </style>

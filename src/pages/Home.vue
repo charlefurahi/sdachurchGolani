@@ -13,9 +13,86 @@
     <HeroSection />
 
     <!-- =====================================================
+         UPCOMING EVENTS
+         FIRST PREVIEW AFTER THE HERO
+    ====================================================== -->
+    <section
+      id="welcome"
+      class="site-section home-section home-section--alt"
+    >
+
+      <div class="site-container">
+
+        <div class="home-section__head">
+
+          <div>
+            <p class="section-tag">
+              Future Events
+            </p>
+
+            <h2 class="home-section__title">
+              Upcoming Events
+            </h2>
+          </div>
+
+          <RouterLink
+            to="/events"
+            class="home-section__more"
+          >
+            All Events
+            <span aria-hidden="true">→</span>
+          </RouterLink>
+
+        </div>
+
+
+        <!-- Loading -->
+        <div
+          v-if="eventsLoading"
+          class="home-cards home-cards--event"
+        >
+
+          <div
+            v-for="n in 3"
+            :key="n"
+            class="card home-skel home-skel--tall"
+          ></div>
+
+        </div>
+
+
+        <!-- Data -->
+        <div
+          v-else-if="events.length"
+          class="home-cards home-cards--event"
+        >
+
+          <EventCard
+            v-for="event in events"
+            :key="event.id"
+            :event="event"
+          />
+
+        </div>
+
+
+        <!-- Empty -->
+        <p
+          v-else
+          class="home-empty"
+        >
+          Upcoming events will be listed here soon.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
          LATEST SERMON
     ====================================================== -->
-    <section id="welcome" class="site-section home-section">
+    <section class="site-section home-section">
       <div class="site-container">
 
         <div class="home-section__head">
@@ -74,8 +151,6 @@
 
     <!-- =====================================================
          SCROLL STORY
-         Worship panel removed from here because Worship With Us
-         now appears AFTER Upcoming Events.
     ====================================================== -->
     <ScrollStory>
 
@@ -167,84 +242,7 @@
 
 
     <!-- =====================================================
-         UPCOMING EVENTS
-         WORSHIP WITH US COMES AFTER THIS SECTION
-    ====================================================== -->
-    <section
-      class="site-section home-section home-section--alt"
-    >
-
-      <div class="site-container">
-
-        <div class="home-section__head">
-
-          <div>
-            <p class="section-tag">
-              Future Events
-            </p>
-
-            <h2 class="home-section__title">
-              Upcoming Events
-            </h2>
-          </div>
-
-          <RouterLink
-            to="/events"
-            class="home-section__more"
-          >
-            All Events
-            <span aria-hidden="true">→</span>
-          </RouterLink>
-
-        </div>
-
-
-        <!-- Loading -->
-        <div
-          v-if="eventsLoading"
-          class="home-cards home-cards--event"
-        >
-
-          <div
-            v-for="n in 3"
-            :key="n"
-            class="card home-skel home-skel--tall"
-          ></div>
-
-        </div>
-
-
-        <!-- Data -->
-        <div
-          v-else-if="events.length"
-          class="home-cards home-cards--event"
-        >
-
-          <EventCard
-            v-for="event in events"
-            :key="event.id"
-            :event="event"
-          />
-
-        </div>
-
-
-        <!-- Empty -->
-        <p
-          v-else
-          class="home-empty"
-        >
-          Upcoming events will be listed here soon.
-        </p>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
          WORSHIP WITH US
-         NOW DIRECTLY AFTER EVENTS
     ====================================================== -->
     <section
       class="worship-with-us"
