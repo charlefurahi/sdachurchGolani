@@ -149,6 +149,28 @@
     </section>
 
 
+    <section v-if="ministries.length" class="site-section home-section">
+      <div class="site-container">
+        <div class="home-section__head">
+          <div>
+            <p class="section-tag">Church Life</p>
+            <h2 class="home-section__title">Our Ministries</h2>
+          </div>
+          <RouterLink to="/ministries" class="home-section__more">All Ministries <span aria-hidden="true">→</span></RouterLink>
+        </div>
+        <div class="home-ministries">
+          <RouterLink v-for="m in ministries" :key="m.id" :to="`/ministries/${m.id}`" class="home-ministry">
+            <span class="home-ministry__photo">
+              <img v-if="m.poster_image_url" :src="resolveMedia(m.poster_image_url)" alt="" loading="lazy" />
+              <template v-else>{{ m.name.charAt(0) }}</template>
+            </span>
+            <h3>{{ m.name }}</h3>
+          </RouterLink>
+        </div>
+      </div>
+    </section>
+
+
     <!-- =====================================================
          SCROLL STORY
     ====================================================== -->
@@ -677,13 +699,24 @@ import { defaultServices as services } from '@/constants/services'
 import sermonService from '@/services/sermonService'
 import eventService from '@/services/eventService'
 import announcementService from '@/services/announcementService'
+import api, { resolveMedia } from '@/services/api'
 
-import { sermons as demoSermons } from '@/data/sermons.js'
 import { events as demoEvents } from '@/data/events.js'
 import { announcements as demoAnnouncements } from '@/data/announcements.js'
 
 
 const router = useRouter()
+
+const ministries = ref([])
+
+onMounted(async () => {
+  try {
+    const res = await api.get('/ministries/', { params: { page_size: 4 } })
+    ministries.value = (res?.results ?? res ?? []).slice(0, 4)
+  } catch {
+    ministries.value = [] // the section stays hidden
+  }
+})
 
 
 // ============================================================
@@ -705,7 +738,7 @@ async function loadSermons() {
     sermons.value = Array.isArray(list) ? list.slice(0, 3) : []
 
   } catch {
-    sermons.value = demoSermons.slice(0, 3)
+    sermons.value = []
   } finally {
     sermonsLoading.value = false
   }
@@ -1747,4 +1780,23 @@ onMounted(() => {
   }
 
 }
+</style>
+
+<style scoped>
+/* compact preview cards */
+.home-cards--sermon,
+.home-cards--event {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 270px));
+  justify-content: center;
+  gap: 1.25rem;
+}
+.home-cards :deep(.sermon-card__media),
+.home-cards :deep(.event-card__media) { height: 150px; min-height: 0; aspect-ratio: auto; }
+.home-skel, .home-skel--tall { height: 260px; }
+.home-ministries { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 210px)); justify-content: center; gap: 1rem; }
+.home-ministry { display: flex; flex-direction: column; align-items: center; gap: .75rem; padding: 1.25rem .75rem; text-align: center; border: 1px solid var(--color-border); border-radius: 1.1rem; background: var(--color-surface); }
+.home-ministry:hover { border-color: #eab308; }
+.home-ministry__photo { display: grid; place-items: center; width: 6rem; height: 6rem; overflow: hidden; border-radius: 50%; border: 4px solid var(--color-bg-alt); background: var(--gradient-page-hero); color: #fff; font-size: 1.75rem; }
+.home-ministry__photo img { width: 100%; height: 100%; object-fit: cover; }
+.home-ministry h3 { font-size: .9rem; font-weight: 600; color: var(--color-heading); }
 </style>
