@@ -13,9 +13,83 @@
     <HeroSection />
 
     <!-- =====================================================
+         UPCOMING EVENTS
+         FIRST PREVIEW AFTER THE HERO
+    ====================================================== -->
+    <section
+      id="welcome"
+      class="site-section home-section home-section--alt"
+    >
+
+      <div class="site-container">
+
+        <div class="home-section__head">
+
+          <div>
+            <p class="section-tag">
+              Future Events
+            </p>
+
+            <h2 class="home-section__title">
+              Upcoming Events
+            </h2>
+          </div>
+
+          <RouterLink
+            to="/events"
+            class="home-section__more"
+          >
+            All Events
+            <span aria-hidden="true">→</span>
+          </RouterLink>
+
+        </div>
+
+
+        <!-- Loading -->
+        <div
+          v-if="eventsLoading"
+          class="home-cards home-cards--event"
+        >
+
+          <div
+            v-for="n in 3"
+            :key="n"
+            class="card home-skel home-skel--tall"
+          ></div>
+
+        </div>
+
+
+        <!-- Data -->
+        <AutoSlider v-else-if="events.length">
+
+          <EventCard
+            v-for="event in events"
+            :key="event.id"
+            :event="event"
+          />
+
+        </AutoSlider>
+
+
+        <!-- Empty -->
+        <p
+          v-else
+          class="home-empty"
+        >
+          Upcoming events will be listed here soon.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
          LATEST SERMON
     ====================================================== -->
-    <section id="welcome" class="site-section home-section">
+    <section class="site-section home-section">
       <div class="site-container">
 
         <div class="home-section__head">
@@ -48,17 +122,14 @@
         </div>
 
         <!-- Data -->
-        <div
-          v-else-if="sermons.length"
-          class="home-cards home-cards--sermon"
-        >
+        <AutoSlider v-else-if="sermons.length">
           <SermonCard
             v-for="sermon in sermons"
             :key="sermon.id"
             :sermon="sermon"
             @play="goToSermon"
           />
-        </div>
+        </AutoSlider>
 
         <!-- Empty -->
         <p
@@ -72,10 +143,39 @@
     </section>
 
 
+    <section v-if="ministries.length" class="site-section home-section">
+      <div class="site-container">
+        <div class="home-section__head">
+          <div>
+            <p class="section-tag">Church Life</p>
+            <h2 class="home-section__title">Our Ministries</h2>
+          </div>
+          <RouterLink to="/ministries" class="home-section__more">All Ministries <span aria-hidden="true">→</span></RouterLink>
+        </div>
+        <div class="home-ministries">
+          <RouterLink
+            v-for="m in ministries"
+            :key="m.id"
+            :to="String(m.id).startsWith('s') ? '/ministries' : `/ministries/${m.id}`"
+            class="home-ministry"
+          >
+            <span class="home-ministry__photo">
+              <img v-if="m.poster_image_url" :src="resolveMedia(m.poster_image_url)" alt="" loading="lazy" />
+              <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14a6.5 6.5 0 0 1 3.500 6"/></svg>
+            </span>
+            <span class="home-ministry__text">
+              <h3>{{ m.name }}</h3>
+              <p v-if="m.description">{{ m.description }}</p>
+              <span class="home-ministry__more">Learn more →</span>
+            </span>
+          </RouterLink>
+        </div>
+      </div>
+    </section>
+
+
     <!-- =====================================================
          SCROLL STORY
-         Worship panel removed from here because Worship With Us
-         now appears AFTER Upcoming Events.
     ====================================================== -->
     <ScrollStory>
 
@@ -167,84 +267,7 @@
 
 
     <!-- =====================================================
-         UPCOMING EVENTS
-         WORSHIP WITH US COMES AFTER THIS SECTION
-    ====================================================== -->
-    <section
-      class="site-section home-section home-section--alt"
-    >
-
-      <div class="site-container">
-
-        <div class="home-section__head">
-
-          <div>
-            <p class="section-tag">
-              Future Events
-            </p>
-
-            <h2 class="home-section__title">
-              Upcoming Events
-            </h2>
-          </div>
-
-          <RouterLink
-            to="/events"
-            class="home-section__more"
-          >
-            All Events
-            <span aria-hidden="true">→</span>
-          </RouterLink>
-
-        </div>
-
-
-        <!-- Loading -->
-        <div
-          v-if="eventsLoading"
-          class="home-cards home-cards--event"
-        >
-
-          <div
-            v-for="n in 3"
-            :key="n"
-            class="card home-skel home-skel--tall"
-          ></div>
-
-        </div>
-
-
-        <!-- Data -->
-        <div
-          v-else-if="events.length"
-          class="home-cards home-cards--event"
-        >
-
-          <EventCard
-            v-for="event in events"
-            :key="event.id"
-            :event="event"
-          />
-
-        </div>
-
-
-        <!-- Empty -->
-        <p
-          v-else
-          class="home-empty"
-        >
-          Upcoming events will be listed here soon.
-        </p>
-
-      </div>
-
-    </section>
-
-
-    <!-- =====================================================
          WORSHIP WITH US
-         NOW DIRECTLY AFTER EVENTS
     ====================================================== -->
     <section
       class="worship-with-us"
@@ -668,6 +691,7 @@ import OurPillars from '@/components/home/OurPillars.vue'
 import ScrollStory from '@/components/home/ScrollStory.vue'
 
 import SermonCard from '@/components/sermons/SermonCard.vue'
+import AutoSlider from '@/components/common/AutoSlider.vue'
 import EventCard from '@/components/events/EventCard.vue'
 import AnnouncementCard from '@/components/home/AnnouncementCard.vue'
 
@@ -679,13 +703,31 @@ import { defaultServices as services } from '@/constants/services'
 import sermonService from '@/services/sermonService'
 import eventService from '@/services/eventService'
 import announcementService from '@/services/announcementService'
+import api, { resolveMedia } from '@/services/api'
 
-import { sermons as demoSermons } from '@/data/sermons.js'
 import { events as demoEvents } from '@/data/events.js'
 import { announcements as demoAnnouncements } from '@/data/announcements.js'
 
 
 const router = useRouter()
+
+const sampleMinistries = [
+  { id: 's1', name: 'Adventist Youth', description: 'Young people growing in faith and service.' },
+  { id: 's2', name: "Women's Ministries", description: 'Fellowship, prayer and support for women.' },
+  { id: 's3', name: "Children's Ministries", description: 'Bible learning made joyful for children.' },
+  { id: 's4', name: 'Sabbath School', description: 'Studying the Bible together every Sabbath.' },
+]
+const ministries = ref(sampleMinistries)
+
+onMounted(async () => {
+  try {
+    const res = await api.get('/ministries/', { params: { page_size: 4 } })
+    const found = res?.results ?? res ?? []
+    if (found.length) ministries.value = found.slice(0, 4)
+  } catch {
+    // keep the samples
+  }
+})
 
 
 // ============================================================
@@ -698,16 +740,16 @@ const sermonsLoading = ref(true)
 async function loadSermons() {
   try {
     const res = await sermonService.getAll({
-      page_size: 3,
+      page_size: 6,
       ordering: '-sermon_date'
     })
 
     const list = res?.results ?? res
 
-    sermons.value = Array.isArray(list) ? list.slice(0, 3) : []
+    sermons.value = Array.isArray(list) ? list.slice(0, 6) : []
 
   } catch {
-    sermons.value = demoSermons.slice(0, 3)
+    sermons.value = []
   } finally {
     sermonsLoading.value = false
   }
@@ -734,12 +776,12 @@ const eventsLoading = ref(true)
 async function loadEvents() {
   try {
     const res = await eventService.getUpcoming({
-      page_size: 3
+      page_size: 6
     })
 
     const list = res?.results ?? res
 
-    events.value = Array.isArray(list) ? list.slice(0, 3) : []
+    events.value = Array.isArray(list) ? list.slice(0, 6) : []
 
   } catch {
     events.value = demoEvents.slice(0, 3)
@@ -1748,5 +1790,35 @@ onMounted(() => {
     animation: none;
   }
 
+}
+</style>
+
+<style scoped>
+/* compact preview cards */
+.home-cards--sermon,
+.home-cards--event {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 270px));
+  justify-content: center;
+  gap: 1.25rem;
+}
+.home-cards :deep(.sermon-card__media),
+.home-cards :deep(.event-card__media) { height: 150px; min-height: 0; aspect-ratio: auto; }
+.home-skel, .home-skel--tall { height: 260px; }
+.home-ministries { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 260px)); justify-content: center; gap: 1rem; }
+.home-ministry { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border); border-radius: .875rem; background: var(--color-surface); }
+.home-ministry:hover { border-color: #eab308; }
+.home-ministry__photo { display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; background: #1e4a72; color: #fff; }
+.home-ministry__photo img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.home-ministry__photo svg { width: 2.5rem; height: 2.5rem; }
+.home-ministry__text { display: flex; flex-direction: column; justify-content: center; gap: .25rem; min-width: 0; padding: .875rem; }
+.home-ministry h3 { font-size: .95rem; font-weight: 700; line-height: 1.3; color: var(--color-heading); }
+.home-ministry p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .8rem; line-height: 1.45; color: var(--color-text-muted); }
+.home-ministry__more { font-size: .78rem; font-weight: 700; color: #a16207; }
+/* phones: one tidy row per ministry */
+@media (max-width: 640px) {
+  .home-ministries { grid-template-columns: minmax(0, 1fr); gap: .625rem; }
+  .home-ministry { flex-direction: row; align-items: stretch; min-height: 6.5rem; }
+  .home-ministry__photo { flex: 0 0 6.5rem; aspect-ratio: auto; position: relative; }
+  .home-ministry__photo img { position: absolute; inset: 0; }
 }
 </style>

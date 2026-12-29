@@ -19,7 +19,7 @@
       <div class="container-custom">
 
         <!-- Loading skeleton -->
-        <div v-if="loading" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div v-if="loading" class="leaders-row">
           <div v-for="n in 8" :key="n" class="card animate-pulse">
             <div class="h-56 bg-gray-200 dark:bg-navy-700 rounded-t-2xl"></div>
             <div class="p-5 space-y-3">
@@ -53,7 +53,7 @@
               <div class="h-px bg-blue-600/40 flex-1"></div>
             </div>
             <div class="flex justify-center">
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-3xl w-full">
+              <div class="leaders-row">
                 <LeaderCard v-for="leader in pastors" :key="leader.id" :leader="leader" featured @inquire="openInquiry" />
               </div>
             </div>
@@ -66,7 +66,7 @@
               <h2 class="text-2xl font-heading font-bold text-navy-800 dark:text-white px-4">Board of Elders</h2>
               <div class="h-px bg-gray-300 dark:bg-navy-600 flex-1"></div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="leaders-row">
               <LeaderCard v-for="leader in elders" :key="leader.id" :leader="leader" @inquire="openInquiry" />
             </div>
           </div>
@@ -78,7 +78,7 @@
               <h2 class="text-2xl font-heading font-bold text-navy-800 dark:text-white px-4">Administrative Officers</h2>
               <div class="h-px bg-gray-300 dark:bg-navy-600 flex-1"></div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="leaders-row">
               <LeaderCard v-for="leader in admins" :key="leader.id" :leader="leader" @inquire="openInquiry" />
             </div>
           </div>
@@ -90,7 +90,7 @@
               <h2 class="text-2xl font-heading font-bold text-navy-800 dark:text-white px-4">Deacons &amp; Deaconesses</h2>
               <div class="h-px bg-gray-300 dark:bg-navy-600 flex-1"></div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="leaders-row">
               <LeaderCard v-for="leader in deacons" :key="leader.id" :leader="leader" @inquire="openInquiry" />
             </div>
           </div>
@@ -102,7 +102,7 @@
               <h2 class="text-2xl font-heading font-bold text-navy-800 dark:text-white px-4">Ministry Leaders</h2>
               <div class="h-px bg-gray-300 dark:bg-navy-600 flex-1"></div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="leaders-row">
               <LeaderCard v-for="leader in ministryLeaders" :key="leader.id" :leader="leader" @inquire="openInquiry" />
             </div>
           </div>
@@ -114,7 +114,7 @@
               <h2 class="text-2xl font-heading font-bold text-navy-800 dark:text-white px-4">Other Officers</h2>
               <div class="h-px bg-gray-300 dark:bg-navy-600 flex-1"></div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="leaders-row">
               <LeaderCard v-for="leader in others" :key="leader.id" :leader="leader" @inquire="openInquiry" />
             </div>
           </div>
@@ -279,4 +279,9 @@ onMounted(loadLeaders)
 :root.dark .leadership-quote { background:var(--color-bg-alt); }
 :root.dark .leadership-quote p:first-child { color:#f2f6f8; }
 :root.dark .leadership-quote p:last-child { color:#f4d03f; }
+</style>
+
+<style scoped>
+.leaders-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; width: 100%; }
+.leaders-row > * { flex: 0 1 270px; min-width: 0; }
 </style>

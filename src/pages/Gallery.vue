@@ -58,8 +58,8 @@
               @click="openAlbum(album)">
               <!-- Album Cover -->
               <div class="relative h-44 overflow-hidden bg-gradient-to-br from-primary-700 to-navy-900">
-                <img v-if="getImageUrl(album.cover_photo_url || album.cover_photo)"
-                  :src="getImageUrl(album.cover_photo_url || album.cover_photo)"
+                <img v-if="getImageUrl(cover(album))"
+                  :src="getImageUrl(cover(album))"
                   :alt="album.title"
                   class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300 group-hover:scale-105 transition-transform" />
                 <div v-else :class="['absolute inset-0 bg-gradient-to-br flex items-center justify-center', albumGradients[album.id % albumGradients.length]]">
@@ -232,6 +232,8 @@ const filteredAlbums = computed(() => {
 })
 
 const currentPhoto = computed(() => albumPhotos.value[lightboxIndex.value] ?? null)
+
+const cover = album => album.cover_image_url || album.cover_image || album.photos?.[0]?.image_url
 
 function getImageUrl(url) {
   if (!url) return null

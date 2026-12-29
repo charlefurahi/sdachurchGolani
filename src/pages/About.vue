@@ -110,9 +110,9 @@
               </div>
             </div>
             <div class="card p-4 space-y-2 text-sm text-gray-600 dark:text-gray-300">
-              <p> Golani, Near Mama Eliza Shopping Centre, Ubungo - Dar es Salaam</p>
-              <p> +254 700 000 100</p>
-              <p> info@golanisda.org</p>
+              <p> Golani, near Mama Eliza Shopping Centre, Ubungo, Dar es Salaam<br />Mtaa wa Chuo Kikuu, S.L.P. 35675</p>
+              <p> +255 755 794664</p>
+              <p> golaniadventistchurch@gmail.com</p>
             </div>
           </div>
         </div>

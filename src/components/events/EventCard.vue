@@ -808,3 +808,29 @@ const capacityPct = computed(() => {
   }
 }
 </style>
+
+<style scoped>
+.event-card__media { height: 160px; min-height: 0; aspect-ratio: auto; }
+@media (max-width: 640px) {
+  .event-card__media { height: 140px; }
+  .event-card__content { padding: .85rem; }
+  .event-card__description { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+</style>
+
+<style scoped>
+/* poster shown whole, so its wording is not cut */
+.event-card .event-card__media { height: auto; aspect-ratio: 16 / 9; background: #14304d; }
+.event-card .event-card__media img { width: 100%; height: 100%; object-fit: contain; }
+@media (max-width: 640px) {
+  .event-card .event-card__content { padding: .75rem .875rem; }
+  .event-card .event-card__content > * { margin-top: 0; margin-bottom: .3rem; }
+  .event-card h3 { font-size: 1.15rem; line-height: 1.25; }
+  .event-card .event-card__description,
+  .event-card .event-card__registered,
+  .event-card .event-card__capacity { display: none; }
+  .event-card .event-card__meta { flex-direction: row; flex-wrap: wrap; gap: .25rem .875rem; }
+  .event-card .event-card__footer { justify-content: flex-end; margin: .5rem 0 0; padding-top: .5rem; }
+  .event-card .event-card__date { transform: scale(.8); transform-origin: bottom right; }
+}
+</style>

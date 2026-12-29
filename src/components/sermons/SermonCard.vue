@@ -6,9 +6,10 @@
     <!-- Media -->
     <div class="sermon-card__media">
       <img loading="lazy" decoding="async"
-        v-if="sermon.thumbnail_url || sermon.thumbnail"
-        :src="sermon.thumbnail_url || sermon.thumbnail"
+        v-if="sermonThumb(sermon)"
+        :src="sermonThumb(sermon)"
         :alt="sermon.title"
+        @error="thumbFallback($event, sermon)"
       />
 
       <div
@@ -160,6 +161,7 @@
 </template>
 
 <script setup>
+import { sermonThumb, thumbFallback } from '@/utils/thumb'
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 
@@ -513,5 +515,13 @@ function formatDate(date) {
   .sermon-card__details {
     flex: 1;
   }
+}
+</style>
+<style scoped>
+.sermon-card__media { height: 160px; min-height: 0; aspect-ratio: auto; }
+.sermon-card__media img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 640px) {
+  .sermon-card__media { height: 140px; }
+  .sermon-card__content { padding: .85rem; }
 }
 </style>

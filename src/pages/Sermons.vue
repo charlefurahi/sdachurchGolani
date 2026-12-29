@@ -48,7 +48,7 @@
 
     <!-- Admin fallback notice -->
     <section
-      v-if="usingFallbackData && isAdmin"
+      v-if="loadFailed"
       class="sermons-notice-section"
     >
       <div class="site-container">
@@ -74,8 +74,7 @@
           </svg>
 
           <p>
-            Showing demonstration sermons because the sermons API returned
-            no content or could not be reached.
+            Sermons could not be loaded. Please refresh the page in a moment.
           </p>
 
         </div>
@@ -221,17 +220,16 @@
               <img
                 v-if="
                   getMediaUrl(
-                    sermon.thumbnail_url ||
-                    sermon.thumbnail
+                    sermonThumb(sermon)
                   )
                 "
                 :src="
                   getMediaUrl(
-                    sermon.thumbnail_url ||
-                    sermon.thumbnail
+                    sermonThumb(sermon)
                   )
                 "
                 :alt="sermon.title"
+                @error="thumbFallback($event, sermon)"
               />
 
               <img
@@ -480,17 +478,16 @@
               <img
                 v-if="
                   getMediaUrl(
-                    current.thumbnail_url ||
-                    current.thumbnail
+                    sermonThumb(current)
                   )
                 "
                 :src="
                   getMediaUrl(
-                    current.thumbnail_url ||
-                    current.thumbnail
+                    sermonThumb(current)
                   )
                 "
                 :alt="current.title"
+                @error="thumbFallback($event, current)"
               />
 
               <div
@@ -718,6 +715,7 @@
 
 
 <script setup>
+import { sermonThumb, thumbFallback } from '@/utils/thumb'
 import {
   ref,
   computed,
@@ -730,7 +728,6 @@ import { RouterLink } from 'vue-router'
 import Pagination from '@/components/common/Pagination.vue'
 
 import { useAuthStore } from '@/stores/auth'
-import { sermons as demoSermons } from '@/data/sermons.js'
 import { API_BASE_URL, API_ORIGIN } from '@/services/api'
 
 const API = API_BASE_URL
@@ -747,7 +744,7 @@ const categories = ref([])
 const speakers = ref([])
 
 const loading = ref(false)
-const usingFallbackData = ref(false)
+const loadFailed = ref(false)
 
 const page = ref(1)
 const totalPages = ref(1)
@@ -859,7 +856,7 @@ async function fetchSermons() {
     // (no backend deployed, DNS/proxy hang, etc.) don't leave the page
     // stuck on the skeleton forever; fall through to demo data below.
     const controller = new AbortController()
-    const timer = setTimeout(() => controller.abort(), 6000)
+    const timer = setTimeout(() => controller.abort(), 60000)
 
     const response = await fetch(
       `${API}/sermons/?${params}`,
@@ -878,89 +875,36 @@ async function fetchSermons() {
       data.results ??
       (Array.isArray(data) ? data : [])
 
-    if (list.length) {
-      allSermons.value = list
+          allSermons.value = list
 
       totalPages.value = data.count
         ? Math.ceil(data.count / 12)
         : 1
 
-      usingFallbackData.value = false
-    } else {
-      // Backend is alive but has nothing uploaded yet (e.g. admin
-      // hasn't added sermons) — fall back to demo content so the
-      // page still shows the intended layout.
-      useDemoSermons()
-    }
+      loadFailed.value = false
+
   } catch (error) {
     // Backend unreachable or timed out — use demo content instead.
     console.warn(
-      'Sermons API unavailable, showing demo content:',
+      'Sermons API unavailable:',
       error
     )
 
-    useDemoSermons()
+    showNoSermons()
   } finally {
     loading.value = false
   }
 }
 
 
-function useDemoSermons() {
-  const noActiveFilters =
-    !search.value &&
-    !filterCategory.value &&
-    !filterSpeaker.value
-
-  allSermons.value = noActiveFilters
-    ? demoSermons
-    : filterDemoSermons()
-
+function showNoSermons() {
+  allSermons.value = []
   totalPages.value = 1
-  usingFallbackData.value = true
+  loadFailed.value = true
 }
-
-
-
-// Client-side search/category/speaker matching over the demo set, used
-// whenever the real API can't be reached — keeps filtering functional
-// even with zero backend connectivity.
-function filterDemoSermons() {
-  const q = search.value.trim().toLowerCase()
-
-  return demoSermons.filter(sermon => {
-    const matchesSearch =
-      !q ||
-      sermon.title.toLowerCase().includes(q) ||
-      (sermon.description || '').toLowerCase().includes(q) ||
-      speakerName(sermon.speaker).toLowerCase().includes(q) ||
-      (sermon.scripture_reference || sermon.scripture || '').toLowerCase().includes(q)
-
-    const matchesCategory =
-      !filterCategory.value ||
-      categoryName(sermon).toLowerCase() === filterCategory.value.toLowerCase() ||
-      (sermon.topic || '').toLowerCase() === filterCategory.value.toLowerCase()
-
-    const matchesSpeaker =
-      !filterSpeaker.value ||
-      speakerName(sermon.speaker) === filterSpeaker.value
-
-    return matchesSearch && matchesCategory && matchesSpeaker
-  })
-}
-
-
-// Categories/speakers derived from the demo set — used whenever the API
-// is unreachable so the filter dropdowns are never empty.
-const demoCategoryNames = [
-  ...new Set(demoSermons.map(s => s.topic).filter(Boolean))
-]
-const demoSpeakerNames = [
-  ...new Set(demoSermons.map(s => speakerName(s.speaker)).filter(Boolean))
-]
 
 async function fetchCategories() {
-  categories.value = demoCategoryNames
+  categories.value = []
 
   try {
     const response = await fetch(
@@ -977,13 +921,13 @@ async function fetchCategories() {
       categories.value = list
     }
   } catch {
-    // Demo categories set above already cover this.
+    // Leave the filter empty.
   }
 }
 
 
 async function fetchSpeakers() {
-  speakers.value = demoSpeakerNames
+  speakers.value = []
 
   try {
     const response = await fetch(
@@ -1000,7 +944,7 @@ async function fetchSpeakers() {
       speakers.value = list
     }
   } catch {
-    // Demo speakers set above already cover this.
+    // Leave the filter empty.
   }
 }
 

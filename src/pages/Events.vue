@@ -3277,3 +3277,7 @@ onMounted(() => {
 :root.dark .event-card h3,:root.dark .event-card h4,:root.dark .event-library-heading p { color:#eef3f7; }
 :root.dark .event-search input:focus { border-color:#f4d03f; box-shadow:0 0 0 3px rgba(244,208,63,.12); }
 </style>
+
+<style scoped>
+.event-grid:not(.event-grid--list) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 280px)); justify-content: center; }
+</style>
