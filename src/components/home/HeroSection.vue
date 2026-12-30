@@ -56,15 +56,12 @@
 
     <div class="site-container home-hero__content">
 
-      <p class="home-hero__welcome">Welcome to Golani Seventh-day Adventist Church</p>
-
-      <h1 id="hero-title" class="home-hero__title">
-        <span class="home-hero__title-mark">{{ welcomeLine }}</span>
-      </h1>
-
-      <p class="home-hero__description">
-        {{ church.description }}
-      </p>
+      <div class="home-hero__words">
+        <p class="home-hero__welcome">Welcome</p>
+        <p class="home-hero__church">Golani Seventh-day Adventist Church</p>
+        <p class="home-hero__description">A community of believers following the life of Jesus Christ.</p>
+        <h1 id="hero-title" class="home-hero__title">{{ welcomeLine }}</h1>
+      </div>
 
       <div class="home-hero__actions">
 
@@ -438,34 +435,28 @@ function formattedTime(t) {
 </style>
 
 <style scoped>
-.home-hero { background: #0d2135; padding-top: 4.5rem; }
-.home-hero__welcome { margin-bottom: .6rem; font-size: .95rem; font-weight: 700; color: #f4d03f; }
+/* words sit on top of the whole photo, which is faded a little */
+.home-hero { background: #0d2135; }
+.home-hero .home-hero__wave { pointer-events: none; }
+.home-hero .home-hero__shade { background: linear-gradient(90deg, rgba(8,20,34,.72), rgba(8,20,34,.45)); }
+.home-hero .home-hero__content { position: relative; z-index: 3; min-height: 0; margin-top: 0; text-align: left; }
+.home-hero__words { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+.home-hero__words p { margin: 0; color: #fff; max-width: none; }
+.home-hero .home-hero__welcome { font-size: clamp(1.15rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.2; }
+.home-hero .home-hero__church,
+.home-hero .home-hero__description { font-size: clamp(.8rem, 1.8vw, 1.4rem); line-height: 1.45; }
+.home-hero .home-hero__title { margin: .4rem 0 0; max-width: 18ch; color: #fff; font-size: clamp(1.35rem, 4.6vw, 3.75rem); font-weight: 800; line-height: 1.12; }
 @media (min-width: 768px) {
-  .home-hero { min-height: min(100svh, calc(56.25vw + 4.5rem)); height: min(100svh, calc(56.25vw + 4.5rem)); }
-  .home-hero .home-hero__image { top: 4.5rem; height: calc(100% - 4.5rem); }
+  .home-hero { padding-top: 4.5rem; min-height: min(100svh, calc(56.25vw + 4.5rem)); height: min(100svh, calc(56.25vw + 4.5rem)); }
+  .home-hero .home-hero__image, .home-hero .home-hero__shade { top: 4.5rem; height: calc(100% - 4.5rem); }
+  .home-hero .home-hero__content { height: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 0; padding-bottom: 3rem; }
 }
-/* phones: the full photo first, then the words on a plain background */
 @media (max-width: 767px) {
   .home-hero { display: block; height: auto; min-height: 0; padding: 4rem 0 0; }
-  .home-hero .home-hero__image { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
-  .home-hero .home-hero__shade { display: none; }
-  .home-hero .home-hero__content { position: relative; padding-top: 1.25rem; padding-bottom: 4.5rem; text-align: center; }
-  .home-hero__welcome { font-size: .8rem; }
-  .home-hero .home-hero__title { margin: 0 auto; font-size: clamp(1.5rem, 7vw, 2.1rem); line-height: 1.25; text-wrap: balance; }
-  .home-hero .home-hero__description { margin: .75rem auto 0; font-size: .95rem; line-height: 1.6; }
-  .home-hero .home-hero__actions { justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
-  .home-hero .home-hero__service { justify-content: center; }
+  .home-hero .home-hero__image, .home-hero .home-hero__shade { position: absolute; top: 4rem; left: 0; right: 0; bottom: auto; width: 100%; height: 56.25vw; }
+  .home-hero .home-hero__content { height: auto; padding-top: 0; padding-bottom: 3.5rem; }
+  .home-hero__words { min-height: 56.25vw; display: flex; flex-direction: column; justify-content: center; }
+  .home-hero .home-hero__actions { flex-wrap: wrap; margin-top: 1rem; }
   .home-hero__wave { height: 2.5rem; }
-}
-</style>
-
-<style scoped>
-.home-hero .home-hero__wave { pointer-events: none; }
-@media (min-width: 768px) {
-  .home-hero .home-hero__shade { background: linear-gradient(90deg, rgba(13,33,53,.86) 0%, rgba(13,33,53,.6) 50%, rgba(13,33,53,.25) 100%); }
-  .home-hero .home-hero__content { position: relative; z-index: 3; min-height: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 0; padding-bottom: 7rem; }
-}
-@media (max-width: 767px) {
-  .home-hero .home-hero__content { z-index: 3; min-height: 0; height: auto; margin-top: 0; padding-top: 1.25rem; }
 }
 </style>
