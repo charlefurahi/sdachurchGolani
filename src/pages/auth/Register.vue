@@ -119,7 +119,7 @@ async function submit() {
     if (authStore.isAdmin) {
       router.push('/admin/dashboard')
     } else {
-      router.push('/dashboard')
+      router.push('/complete-profile')
     }
   } else {
     error.value = result.error || 'Registration failed. Please try again.'

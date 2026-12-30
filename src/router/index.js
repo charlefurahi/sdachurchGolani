@@ -25,6 +25,7 @@ const Donations = () => import('@/pages/Donations.vue')
 // Set to true when the church is ready to publish its giving accounts.
 const GIVING_OPEN = false
 const GivingSoon = () => import('@/pages/GivingComingSoon.vue')
+const CompleteProfile = () => import('@/pages/user/CompleteProfile.vue')
 const Contact = () => import('@/pages/Contact.vue')
 const Leadership = () => import('@/pages/Leadership.vue')
 const LeaderDetail = () => import('@/pages/LeaderDetail.vue')
@@ -360,6 +361,12 @@ const routes = [
   // AUTH
   // ═══════════════════════════════════════════════════════════════════════════
   {
+    path: '/complete-profile',
+    name: 'CompleteProfile',
+    component: CompleteProfile,
+    meta: { title: 'Complete your profile', requiresAuth: true },
+  },
+  {
     path: '/auth',
     component: AuthLayout,
     meta: {
@@ -631,6 +638,11 @@ router.beforeEach((to, _from, next) => {
         redirect: to.fullPath
       }
     })
+  }
+
+  // New members finish their church profile first
+  if (isLoggedIn && !isAdmin && auth.user?.profile_completed === false && to.name !== 'CompleteProfile') {
+    return next({ name: 'CompleteProfile' })
   }
 
   // ─────────────────────────────────────────────────────────────────────────

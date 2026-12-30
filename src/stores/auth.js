@@ -120,11 +120,8 @@ export const useAuthStore = defineStore('auth', () => {
       localStorage.setItem('golanisda-user', JSON.stringify(response))
       return { success: true }
     } catch (err) {
-      // Offline fallback: update locally
-      const updated = { ...user.value, ...data }
-      user.value = updated
-      localStorage.setItem('golanisda-user', JSON.stringify(updated))
-      return { success: true }
+      // never report success for something the server did not save
+      return { success: false, error: err }
     } finally {
       isLoading.value = false
     }
