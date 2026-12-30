@@ -85,6 +85,22 @@
 
     </section>
 
+    <!-- Previous events: hidden until there is at least one -->
+    <section v-if="pastEvents.length" class="site-section home-section">
+      <div class="site-container">
+        <div class="home-section__head">
+          <div>
+            <p class="section-tag">Looking Back</p>
+            <h2 class="home-section__title">Previous Events</h2>
+          </div>
+          <RouterLink to="/events" class="home-section__more">All Events</RouterLink>
+        </div>
+        <AutoSlider>
+          <EventCard v-for="event in pastEvents" :key="event.id" :event="event" />
+        </AutoSlider>
+      </div>
+    </section>
+
 
     <!-- =====================================================
          LATEST SERMON
@@ -773,6 +789,18 @@ function goToSermon(sermon) {
 const events = ref([])
 const eventsLoading = ref(true)
 
+const pastEvents = ref([])
+
+async function loadPastEvents() {
+  try {
+    const res = await eventService.getPast({ page_size: 6 })
+    const list = res?.results ?? res
+    pastEvents.value = Array.isArray(list) ? list.slice(0, 6) : []
+  } catch {
+    pastEvents.value = [] // no sample data for past events
+  }
+}
+
 async function loadEvents() {
   try {
     const res = await eventService.getUpcoming({
@@ -833,6 +861,7 @@ function goToAnnouncement(item) {
 onMounted(() => {
   loadSermons()
   loadEvents()
+  loadPastEvents()
   loadAnnouncements()
 })
 </script>
