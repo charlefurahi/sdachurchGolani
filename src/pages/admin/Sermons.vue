@@ -65,7 +65,7 @@
                   </div>
                 </div>
               </td>
-              <td class="px-5 py-3.5 text-xs text-gray-600 dark:text-gray-300">{{ s.speaker }}</td>
+              <td class="px-5 py-3.5 text-xs text-gray-600 dark:text-gray-300">{{ speakerOf(s) }}</td>
               <td class="px-5 py-3.5">
                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300">
                   {{ s.category_display || s.category || 'General' }}
@@ -113,7 +113,8 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label class="label">Speaker</label>
-                  <input v-model="form.speaker" class="input" placeholder="Pastor / Speaker name"/>
+                  <input v-model="form.speaker" class="input" list="leader-names" placeholder="Choose a leader or type a guest name"/>
+                  <datalist id="leader-names"><option v-for="l in leaders" :key="l.id" :value="l.full_name"/></datalist>
                 </div>
                 <div>
                   <label class="label">Date <span class="text-red-500">*</span></label>
@@ -219,6 +220,7 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
 import sermonService from '@/services/sermonService'
+import api from '@/services/api'
 
 const CATEGORIES = [
   { value: 'sabbath',   label: 'Sabbath' },
@@ -233,6 +235,8 @@ const CATEGORIES = [
 ]
 
 const items    = ref([])
+const leaders  = ref([])
+const speakerOf = s => s.speaker_details?.full_name || s.speaker_name || ''
 const loading  = ref(false)
 const saving   = ref(false)
 const showForm = ref(false)
@@ -255,7 +259,7 @@ const featured = computed(() => items.value.filter(s => s.is_featured).length)
 const filtered = computed(() =>
   items.value.filter(s => {
     const q = search.value.toLowerCase()
-    const matchQ = !q || s.title.toLowerCase().includes(q) || (s.speaker || '').toLowerCase().includes(q)
+    const matchQ = !q || s.title.toLowerCase().includes(q) || speakerOf(s).toLowerCase().includes(q)
     const matchC = !filterCat.value || s.category === filterCat.value
     return matchQ && matchC
   })
@@ -263,7 +267,7 @@ const filtered = computed(() =>
 
 function fmt(d) {
   if (!d) return '—'
-  return new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+  return new Date(d.slice(0, 10) + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 async function load() {
@@ -281,8 +285,8 @@ function openCreate() {
 function openEdit(s) {
   editing.value = s.id
   form.value = {
-    title: s.title, speaker: s.speaker || '',
-    preach_date: s.preach_date || s.sermon_date || '',
+    title: s.title, speaker: speakerOf(s),
+    preach_date: (s.preach_date || s.sermon_date || '').slice(0, 10),
     scripture: s.scripture || s.scripture_reference || '',
     category: s.category || 'general', description: s.description || '',
     duration: s.duration || '', video_url: s.video_url || '',
@@ -299,6 +303,13 @@ async function save() {
   try {
     const fd = new FormData()
     const { audio_file_url, thumbnail_url, ...rest } = form.value
+    // a name that matches a leader links to that leader, any other name is a guest
+    const typed = (rest.speaker || '').trim()
+    const leader = leaders.value.find(l => l.full_name.toLowerCase() === typed.toLowerCase())
+    rest.speaker = leader ? leader.id : ''
+    rest.speaker_name = leader ? '' : typed
+    // midday keeps the chosen day the same in every time zone
+    rest.preach_date = `${rest.preach_date}T12:00:00`
     Object.entries(rest).forEach(([k, v]) => { if (v !== null && v !== undefined) fd.append(k, v) })
     if (audioFile.value) fd.append('audio_file', audioFile.value)
     if (thumbnailFile.value) fd.append('thumbnail', thumbnailFile.value)
@@ -324,7 +335,13 @@ async function deleteSermon(s) {
   } catch { alert('Could not delete. Please try again.') }
 }
 
-onMounted(load)
+onMounted(async () => {
+  load()
+  try {
+    const res = await api.get('/leadership/', { params: { page_size: 100 } })
+    leaders.value = res.results ?? res
+  } catch { leaders.value = [] }
+})
 </script>
 
 <style scoped>

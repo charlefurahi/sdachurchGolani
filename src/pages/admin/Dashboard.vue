@@ -116,7 +116,7 @@
             </div>
             <div class="flex-1 min-w-0">
               <p class="text-sm font-medium text-navy-800 dark:text-white truncate">{{ sermon.title }}</p>
-              <p class="text-xs text-gray-400">{{ sermon.speaker || 'Unknown' }} · {{ fmtDate(sermon.preach_date || sermon.date) }}</p>
+              <p class="text-xs text-gray-400">{{ sermon.speaker_details?.full_name || sermon.speaker_name || 'Unknown' }} · {{ fmtDate(sermon.preach_date || sermon.date) }}</p>
             </div>
             <span class="inline-flex items-center gap-1 text-xs text-gray-400 flex-shrink-0"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg>{{ (sermon.views_count || 0).toLocaleString() }}</span>
           </div>

@@ -235,7 +235,7 @@
               <img
                 v-else-if="sermon.speaker_photo"
                 :src="getMediaUrl(sermon.speaker_photo)"
-                :alt="speakerName(sermon.speaker)"
+                :alt="speakerName(sermon.speaker_details || sermon.speaker)"
                 class="sermon-card__speaker-image"
               />
 
@@ -311,7 +311,7 @@
               </h3>
 
               <p class="sermon-card__speaker">
-                {{ speakerName(sermon.speaker) }}
+                {{ speakerName(sermon.speaker_details || sermon.speaker) }}
               </p>
 
               <p
@@ -523,7 +523,7 @@
               </h3>
 
               <p>
-                {{ speakerName(current.speaker) }}
+                {{ speakerName(current.speaker_details || current.speaker) }}
               </p>
 
               <p
