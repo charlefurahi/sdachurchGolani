@@ -107,7 +107,7 @@
               <h3 class="font-heading font-bold text-navy-800 dark:text-white text-lg">
                 {{ editing ? 'Edit Announcement' : 'New Announcement' }}
               </h3>
-              <button @click="showForm = false" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-navy-700 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors text-sm">✕</button>
+              <button aria-label="Close" @click="showForm = false" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-navy-700 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors text-sm"><svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div class="p-6 space-y-5">
               <!-- Title -->
@@ -146,7 +146,7 @@
                     </svg>
                     <div class="flex-1 min-w-0">
                       <p class="text-sm font-medium text-navy-800 dark:text-white">Current PDF attached</p>
-                      <a :href="form.pdf_file_url" target="_blank" class="text-xs text-primary-600 dark:text-blue-500 hover:underline">View PDF →</a>
+                      <a :href="form.pdf_file_url" target="_blank" class="text-xs text-primary-600 dark:text-blue-500 hover:underline">View PDF <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                     </div>
                     <button @click="form.pdf_file_url = null" class="text-xs text-red-500 hover:underline">Remove</button>
                   </div>

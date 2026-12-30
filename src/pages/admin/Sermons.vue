@@ -103,7 +103,7 @@
           <div class="bg-white dark:bg-navy-800 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
             <div class="sticky top-0 bg-white dark:bg-navy-800 border-b border-gray-100 dark:border-navy-700 px-6 py-4 flex items-center justify-between rounded-t-2xl z-10">
               <h3 class="font-heading font-bold text-navy-800 dark:text-white text-lg">{{ editing ? 'Edit Sermon' : 'Add Sermon' }}</h3>
-              <button @click="showForm = false" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-navy-700 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors text-sm">✕</button>
+              <button aria-label="Close" @click="showForm = false" class="w-8 h-8 rounded-full bg-gray-100 dark:bg-navy-700 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors text-sm"><svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             </div>
             <div class="p-6 space-y-5">
               <div>

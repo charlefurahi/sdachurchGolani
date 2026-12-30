@@ -55,6 +55,8 @@ api.interceptors.response.use(
         try {
           const { data } = await axios.post(`${BASE}/auth/token/refresh/`, { refresh })
           localStorage.setItem('golanisda-token', data.access)
+          // the server replaces the refresh token each time, so keep the new one
+          if (data.refresh) localStorage.setItem('golanisda-refresh', data.refresh)
           original.headers.Authorization = `Bearer ${data.access}`
           return api(original)
         } catch {

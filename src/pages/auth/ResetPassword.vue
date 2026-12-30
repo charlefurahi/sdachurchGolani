@@ -16,7 +16,7 @@
             class="input pr-11"
             placeholder="At least 8 characters"
             required
-            minlength="8"
+            minlength="10"
             autocomplete="new-password"
             :disabled="loading"
           />

@@ -13,7 +13,7 @@
         <h2 class="font-semibold">{{ album.title }} ({{ album.photos.length }})</h2>
         <div class="flex gap-2">
           <label class="btn-primary cursor-pointer">
-            Add photos
+            Add photos (select many)
             <input type="file" accept="image/*" multiple class="sr-only" :disabled="busy" @change="upload(album, $event)" />
           </label>
           <button type="button" class="text-sm text-red-600 px-2" :disabled="busy" @click="removeAlbum(album)">Delete album</button>
@@ -67,15 +67,28 @@ function upload(album, event) {
   const files = [...event.target.files]
   event.target.value = ''
   if (!files.length) return
-  run(async () => {
-    // one at a time keeps each request small on mobile data
-    for (const file of files) {
+  uploadAll(album, files)
+}
+
+// one request per photo suits mobile data, and one bad file does not stop the rest
+async function uploadAll(album, files) {
+  busy.value = true
+  const failed = []
+  for (const [i, file] of files.entries()) {
+    message.value = `Uploading ${i + 1} of ${files.length}...`
+    try {
       const data = new FormData()
       data.append('album', album.id)
       data.append('image', file)
       await galleryService.uploadPhoto(data)
+    } catch {
+      failed.push(file.name)
     }
-  }, 'Photos uploaded.')
+  }
+  await load().catch(() => {})
+  message.value = `${files.length - failed.length} of ${files.length} photos uploaded.` +
+    (failed.length ? ` Failed: ${failed.join(', ')}` : '')
+  busy.value = false
 }
 
 function removePhoto(photo) {

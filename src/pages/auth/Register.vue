@@ -27,7 +27,7 @@
       </div>
       <div>
         <label class="label">Password</label>
-        <input v-model="form.password" type="password" class="input" placeholder="At least 8 characters" required autocomplete="new-password" minlength="8" :disabled="loading" />
+        <input v-model="form.password" type="password" class="input" placeholder="10+ characters: Aa, number, symbol" required autocomplete="new-password" minlength="10" :disabled="loading" />
       </div>
       <div>
         <label class="label">Confirm Password</label>

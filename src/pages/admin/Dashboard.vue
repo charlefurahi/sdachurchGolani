@@ -93,7 +93,7 @@
       <div class="card p-5">
         <div class="flex items-center justify-between mb-4">
           <h3 class="font-semibold text-navy-800 dark:text-white">Recent Sermons</h3>
-          <RouterLink to="/admin/sermons" class="text-xs text-primary-600 dark:text-blue-500 hover:underline font-medium">View all →</RouterLink>
+          <RouterLink to="/admin/sermons" class="text-xs text-primary-600 dark:text-blue-500 hover:underline font-medium">View all <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></RouterLink>
         </div>
         <div v-if="sermonsLoading" class="space-y-3">
           <div v-for="n in 4" :key="n" class="flex items-center gap-3 animate-pulse">
@@ -121,14 +121,14 @@
             <span class="inline-flex items-center gap-1 text-xs text-gray-400 flex-shrink-0"><svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" stroke-linejoin="round" d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></svg>{{ (sermon.views_count || 0).toLocaleString() }}</span>
           </div>
         </div>
-        <p v-else class="text-xs text-gray-400 text-center py-8">No sermons yet. <RouterLink to="/admin/sermons" class="text-primary-600 hover:underline">Add one →</RouterLink></p>
+        <p v-else class="text-xs text-gray-400 text-center py-8">No sermons yet. <RouterLink to="/admin/sermons" class="text-primary-600 hover:underline">Add one <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></RouterLink></p>
       </div>
 
       <!-- Upcoming Events (live) -->
       <div class="card p-5">
         <div class="flex items-center justify-between mb-4">
           <h3 class="font-semibold text-navy-800 dark:text-white">Upcoming Events</h3>
-          <RouterLink to="/admin/events" class="text-xs text-primary-600 dark:text-blue-500 hover:underline font-medium">Manage →</RouterLink>
+          <RouterLink to="/admin/events" class="text-xs text-primary-600 dark:text-blue-500 hover:underline font-medium">Manage <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></RouterLink>
         </div>
         <div v-if="eventsLoading" class="space-y-3">
           <div v-for="n in 4" :key="n" class="flex items-center gap-3 animate-pulse">
@@ -159,7 +159,7 @@
             </span>
           </div>
         </div>
-        <p v-else class="text-xs text-gray-400 text-center py-8">No upcoming events. <RouterLink to="/admin/events" class="text-primary-600 hover:underline">Add one →</RouterLink></p>
+        <p v-else class="text-xs text-gray-400 text-center py-8">No upcoming events. <RouterLink to="/admin/events" class="text-primary-600 hover:underline">Add one <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></RouterLink></p>
       </div>
     </div>
 
@@ -167,7 +167,7 @@
     <div class="card p-5">
       <div class="flex items-center justify-between mb-4">
         <h3 class="font-semibold text-navy-800 dark:text-white">Recent Announcements</h3>
-        <RouterLink to="/admin/announcements" class="text-xs text-primary-600 dark:text-blue-500 hover:underline font-medium">Manage →</RouterLink>
+        <RouterLink to="/admin/announcements" class="text-xs text-primary-600 dark:text-blue-500 hover:underline font-medium">Manage <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></RouterLink>
       </div>
       <div v-if="annsLoading" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div v-for="n in 3" :key="n" class="p-3 rounded-xl bg-gray-50 dark:bg-navy-900 animate-pulse space-y-2">

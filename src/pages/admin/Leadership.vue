@@ -146,7 +146,7 @@
         <div class="bg-white dark:bg-navy-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-navy-700">
             <h2 class="font-bold text-navy-800 dark:text-white">{{ isEditing ? 'Edit Leader' : 'Add Leader' }}</h2>
-            <button @click="closeModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl w-8 h-8 flex items-center justify-center">✕</button>
+            <button aria-label="Close" @click="closeModal" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 text-xl w-8 h-8 flex items-center justify-center"><svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
 
           <form class="p-6 space-y-4" @submit.prevent="saveLeader">
@@ -253,7 +253,7 @@
         <div class="bg-white dark:bg-navy-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-navy-700">
             <h2 class="font-bold text-navy-800 dark:text-white">Inquiry Details</h2>
-            <button @click="showInquiryModal = false" class="text-gray-400 hover:text-gray-600 text-xl w-8 h-8 flex items-center justify-center">✕</button>
+            <button aria-label="Close" @click="showInquiryModal = false" class="text-gray-400 hover:text-gray-600 text-xl w-8 h-8 flex items-center justify-center"><svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
           <div v-if="selectedInquiry" class="p-6 space-y-4">
             <div class="grid grid-cols-2 gap-4 text-sm">
@@ -288,7 +288,7 @@
                 Reply via Email
               </a>
               <button @click="markInquiryRead(selectedInquiry)" class="btn-outline">
-                {{ selectedInquiry.is_read ? '✓ Read' : 'Mark Read' }}
+                <template v-if="selectedInquiry.is_read"><svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg> Read</template><template v-else>Mark Read</template>
               </button>
             </div>
           </div>

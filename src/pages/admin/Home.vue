@@ -83,7 +83,7 @@
         </div>
 
         <div class="text-center mt-10">
-          <RouterLink to="/events" class="btn-primary">View All Events →</RouterLink>
+          <RouterLink to="/events" class="btn-primary">View All Events <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></RouterLink>
         </div>
       </div>
     </section>
@@ -115,7 +115,7 @@
         </div>
 
         <div class="text-center mt-10">
-          <RouterLink to="/sermons" class="btn-outline">All Sermons →</RouterLink>
+          <RouterLink to="/sermons" class="btn-outline">All Sermons <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></RouterLink>
         </div>
       </div>
     </section>
@@ -172,7 +172,7 @@
         </div>
 
         <div class="text-center mt-6">
-          <RouterLink to="/announcements" class="btn-primary">View All Announcements →</RouterLink>
+          <RouterLink to="/announcements" class="btn-primary">View All Announcements <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></RouterLink>
         </div>
       </div>
     </section>
@@ -262,7 +262,7 @@
         </div>
 
         <div class="text-center mt-10">
-          <RouterLink to="/leadership" class="btn-primary">Meet All Our Leaders →</RouterLink>
+          <RouterLink to="/leadership" class="btn-primary">Meet All Our Leaders <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></RouterLink>
         </div>
       </div>
     </section>
@@ -308,7 +308,7 @@
           <RouterLink to="/announcements"
             class="text-sm text-blue-700 font-semibold hover:underline"
             @click="showModal = false">
-            View all announcements →
+            View all announcements <svg class="w-4 h-4 inline-block align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </RouterLink>
         </div>
       </div>
