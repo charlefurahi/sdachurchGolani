@@ -226,3 +226,10 @@ onBeforeUnmount(() => {
 :root.dark .site-nav__dropdown-link:hover,
 :root.dark .site-nav__dropdown-link.router-link-active { background:var(--color-surface-alt); color:#fff; }
 </style>
+
+<style scoped>
+@media (max-width: 640px) {
+  /* church name on two tidy lines instead of wrapping mid-phrase */
+  :deep(.site-brand__sub), .site-brand__sub { display: block; margin: 0; font-size: .75rem; line-height: 1.3; }
+}
+</style>

@@ -54,7 +54,7 @@ onBeforeUnmount(() => { clearInterval(timer); clearTimeout(resume) })
 .slider :deep(.sermon-card .sermon-card__media img) { width: 100%; height: 100%; object-fit: cover; }
 .slider :deep(.event-card .event-card__media img) { width: 100%; height: 100%; object-fit: contain; }
 .slider :deep(.sermon-card .sermon-card__content), .slider :deep(.event-card .event-card__content) { padding: .6rem .15rem 0; }
-.slider :deep(.sermon-card h3), .slider :deep(.event-card h3) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 .2rem; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.slider :deep(.sermon-card h3), .slider :deep(.event-card h3) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0 0 .2rem; font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.35; }
 .slider :deep(.sermon-card .sermon-card__speaker), .slider :deep(.sermon-card .sermon-card__date),
 .slider :deep(.event-card .event-card__speaker), .slider :deep(.event-card .event-card__date-text) { margin: 0; font-size: .8rem; line-height: 1.5; color: var(--color-text-muted); }
 .slider :deep(.sermon-card .sermon-card__category), .slider :deep(.sermon-card .sermon-card__scripture), .slider :deep(.sermon-card .sermon-card__views), .slider :deep(.sermon-card .sermon-card__listen),

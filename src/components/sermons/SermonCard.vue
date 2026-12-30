@@ -175,7 +175,7 @@ const props = defineProps({
 defineEmits(['play'])
 
 const resolvedSpeaker = computed(() => {
-  const speaker = props.sermon.speaker
+  const speaker = props.sermon.speaker_details || props.sermon.speaker
 
   if (!speaker) {
     return ''
