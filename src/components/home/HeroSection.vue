@@ -5,8 +5,8 @@
          The photo underneath stays solid; the next photo is revealed through animated noise. -->
     <svg
       class="home-hero__image"
-      viewBox="0 0 1600 800"
-      preserveAspectRatio="xMidYMid slice"
+      viewBox="0 0 1600 900"
+      preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label="Worshippers gathered together at Golani SDA Church"
     >
@@ -24,17 +24,16 @@
           <feComposite in="SourceGraphic" in2="soft" operator="in" />
         </filter>
       </defs>
-      <image :href="baseSrc" x="0" y="0" width="1600" height="800" preserveAspectRatio="xMidYMid slice" />
-      <image
-        v-if="overSrc"
-        :href="overSrc"
-        x="0"
-        y="0"
-        width="1600"
-        height="800"
-        preserveAspectRatio="xMidYMid slice"
-        filter="url(#hero-dissolve)"
-      />
+      <g>
+        <image :href="baseSrc" width="1600" height="900" preserveAspectRatio="xMidYMid slice" />
+        <rect width="1600" height="900" fill="#0d2135" opacity="0.82" />
+        <image :href="baseSrc" width="1600" height="900" preserveAspectRatio="xMidYMid meet" />
+      </g>
+      <g v-if="overSrc" filter="url(#hero-dissolve)">
+        <image :href="overSrc" width="1600" height="900" preserveAspectRatio="xMidYMid slice" />
+        <rect width="1600" height="900" fill="#0d2135" opacity="0.82" />
+        <image :href="overSrc" width="1600" height="900" preserveAspectRatio="xMidYMid meet" />
+      </g>
     </svg>
 
     <div
@@ -57,7 +56,7 @@
 
     <div class="site-container home-hero__content">
 
-      <!-- Church name removed -->
+      <p class="home-hero__welcome">Welcome to Golani Seventh-day Adventist Church</p>
 
       <h1 id="hero-title" class="home-hero__title">
         <span class="home-hero__title-mark">{{ welcomeLine }}</span>
@@ -436,4 +435,37 @@ function formattedTime(t) {
   line-height: 1.38;
 }
 .home-hero__title { text-shadow: none; }
+</style>
+
+<style scoped>
+.home-hero { background: #0d2135; padding-top: 4.5rem; }
+.home-hero__welcome { margin-bottom: .6rem; font-size: .95rem; font-weight: 700; color: #f4d03f; }
+@media (min-width: 768px) {
+  .home-hero { min-height: min(100svh, calc(56.25vw + 4.5rem)); height: min(100svh, calc(56.25vw + 4.5rem)); }
+  .home-hero .home-hero__image { top: 4.5rem; height: calc(100% - 4.5rem); }
+}
+/* phones: the full photo first, then the words on a plain background */
+@media (max-width: 767px) {
+  .home-hero { display: block; height: auto; min-height: 0; padding: 4rem 0 0; }
+  .home-hero .home-hero__image { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .home-hero .home-hero__shade { display: none; }
+  .home-hero .home-hero__content { position: relative; padding-top: 1.25rem; padding-bottom: 4.5rem; text-align: center; }
+  .home-hero__welcome { font-size: .8rem; }
+  .home-hero .home-hero__title { margin: 0 auto; font-size: clamp(1.5rem, 7vw, 2.1rem); line-height: 1.25; text-wrap: balance; }
+  .home-hero .home-hero__description { margin: .75rem auto 0; font-size: .95rem; line-height: 1.6; }
+  .home-hero .home-hero__actions { justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; }
+  .home-hero .home-hero__service { justify-content: center; }
+  .home-hero__wave { height: 2.5rem; }
+}
+</style>
+
+<style scoped>
+.home-hero .home-hero__wave { pointer-events: none; }
+@media (min-width: 768px) {
+  .home-hero .home-hero__shade { background: linear-gradient(90deg, rgba(13,33,53,.86) 0%, rgba(13,33,53,.6) 50%, rgba(13,33,53,.25) 100%); }
+  .home-hero .home-hero__content { position: relative; z-index: 3; min-height: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-top: 0; padding-bottom: 7rem; }
+}
+@media (max-width: 767px) {
+  .home-hero .home-hero__content { z-index: 3; min-height: 0; height: auto; margin-top: 0; padding-top: 1.25rem; }
+}
 </style>
