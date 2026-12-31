@@ -230,20 +230,7 @@ const routes = [
 
       {
         path: 'announcements/:id',
-        name: 'AnnouncementDetail',
-        component: AnnouncementDetail,
-        meta: {
-          title: 'Announcement'
-        },
-        beforeEnter(to, _from, next) {
-          if (isValidId(to.params.id)) {
-            return next()
-          }
-
-          return next({
-            name: 'NotFound'
-          })
-        }
+        redirect: '/announcements'
       },
 
       // ─────────────────────────────────────────────────────────────────────

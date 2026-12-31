@@ -414,78 +414,19 @@
     <!-- =====================================================
          ANNOUNCEMENTS
     ====================================================== -->
-    <section
-      class="site-section home-section home-section--alt"
-    >
-
+    <section v-if="announcements.length" class="site-section home-section">
       <div class="site-container">
-
         <div class="home-section__head">
-
           <div>
-
-            <p class="section-tag">
-              Announcements
-            </p>
-
-            <h2 class="home-section__title">
-              Our Church Announcements
-            </h2>
-
+            <p class="section-tag">Church News</p>
+            <h2 class="home-section__title">Announcements</h2>
           </div>
-
-          <RouterLink
-            to="/announcements"
-            class="home-section__more"
-          >
-            All Announcements
-            <span aria-hidden="true">→</span>
-          </RouterLink>
-
+          <RouterLink to="/announcements" class="home-section__more">All Announcements</RouterLink>
         </div>
-
-
-        <!-- Loading -->
-        <div
-          v-if="announcementsLoading"
-          class="home-announcements"
-        >
-
-          <div
-            v-for="n in 3"
-            :key="n"
-            class="card home-skel home-skel--tall"
-          ></div>
-
-        </div>
-
-
-        <!-- Data -->
-        <div
-          v-else-if="announcements.length"
-          class="home-announcements"
-        >
-
-          <AnnouncementCard
-            v-for="item in announcements"
-            :key="item.id"
-            :announcement="item"
-            @read-more="goToAnnouncement"
-          />
-
-        </div>
-
-
-        <!-- Empty -->
-        <p
-          v-else
-          class="home-empty"
-        >
-          No announcements posted right now.
-        </p>
-
+        <AutoSlider>
+          <PdfCard v-for="a in announcements" :key="a.id" :item="a" />
+        </AutoSlider>
       </div>
-
     </section>
 
 
@@ -707,6 +648,7 @@ import OurPillars from '@/components/home/OurPillars.vue'
 import ScrollStory from '@/components/home/ScrollStory.vue'
 
 import SermonCard from '@/components/sermons/SermonCard.vue'
+import PdfCard from '@/components/common/PdfCard.vue'
 import AutoSlider from '@/components/common/AutoSlider.vue'
 import EventCard from '@/components/events/EventCard.vue'
 import AnnouncementCard from '@/components/home/AnnouncementCard.vue'
@@ -722,7 +664,6 @@ import announcementService from '@/services/announcementService'
 import api, { resolveMedia } from '@/services/api'
 
 import { events as demoEvents } from '@/data/events.js'
-import { announcements as demoAnnouncements } from '@/data/announcements.js'
 
 
 const router = useRouter()
@@ -829,15 +770,15 @@ const announcementsLoading = ref(true)
 async function loadAnnouncements() {
   try {
     const res = await announcementService.getAll({
-      page_size: 3
+      page_size: 6
     })
 
     const list = res?.results ?? res
 
-    announcements.value = Array.isArray(list) ? list.slice(0, 3) : []
+    announcements.value = Array.isArray(list) ? list.slice(0, 6) : []
 
   } catch {
-    announcements.value = demoAnnouncements.slice(0, 3)
+    announcements.value = []
   } finally {
     announcementsLoading.value = false
   }
